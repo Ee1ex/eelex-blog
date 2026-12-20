@@ -57,11 +57,11 @@
 | PROG（2026-08-11） | [`PROG-20260811.md`](PROG-20260811.md) | Active | 首页编辑型视觉 Demo 进度、验证证据和下一步 |
 | PROG（2026-08-20） | [`PROG-20260820.md`](PROG-20260820.md) | Completed | 参考博客体验改造进度与验证证据 |
 | PROG（2026-08-23） | [`PROG-20260823.md`](PROG-20260823.md) | Completed | 移除初始示范文章的实施、发布与生产验收证据 |
-| PROG（2026-12-21） | [`PROG-20261221.md`](PROG-20261221.md) | Completed | D1 六频道静态站点升级、淡蓝动态波浪背景与域名修复实施与验收 |
-| PROG（2026-11-21） | [`PROG-20261121.md`](PROG-20261121.md) | Local preview | 两篇书屋学习笔记的本地预览、逐节配图与验证 |
+| PROG（2026-12-21） | [`PROG-20261221.md`](PROG-20261221.md) | Completed | D1 六频道静态站点升级、淡蓝动态波浪背景、生产上线与域名修复验收 |
+| PROG（2026-11-21） | [`PROG-20261121.md`](PROG-20261121.md) | Published | 两篇书屋学习笔记已随 `main@97f50a8` 合并上线并通过线上 200 验证 |
 | BUG | [`BUG-20260724-01-windows-line-endings-break-format-check.md`](BUG-20260724-01-windows-line-endings-break-format-check.md) | Closed | Windows Git checkout 换行缺陷已通过 `.gitattributes` 修复并完成 `main` 根目录终验 |
 | BUG | [`BUG-20260725-01-netlify-stale-lab-route.md`](BUG-20260725-01-netlify-stale-lab-route.md) | Closed | Netlify Next 构建产物保留已删除的 `/lab` 路由，已通过静态导出修复 |
-| BUG | [`BUG-20260823-01-stale-netlify-domain.md`](BUG-20260823-01-stale-netlify-domain.md) | Verified | README 与 SEO 基址已更新为 `https://eelex-journal-hub.netlify.app/` 并通过本地构建与测试，待上线复验关闭 |
+| BUG | [`BUG-20260823-01-stale-netlify-domain.md`](BUG-20260823-01-stale-netlify-domain.md) | Closed | 已随 `main@97f50a8` 上线至 `https://eelex-journal-hub.netlify.app/` 并完成全部公开路由与 SEO/RSS 回读验证 |
 
 ## 文档分类
 
@@ -180,6 +180,7 @@ Phase 完成时，PROG 还必须追加 Phase 目标、DoD 逐项结果、验证�
 
 ## 变更记录
 
+- 2026-12-21：用户完成本地验收并授权上线；`REQ-20261221-01` 与两篇书屋学习笔记已快进合入并推送 `main@97f50a8`，触发 Netlify 生产部署 `6b281a837466e4b985832e5e`（`ready`）。线上 `sitemap.xml` 全部 17 个路由及 `/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 均实测 HTTP 200，正式关闭 `BUG-20260823-01` 并同步 `elx-level` 收尾状态。
 - 2026-12-21：完成 `REQ-20261221-01`（D1 六频道静态站点升级、淡蓝无缝动态 SVG 波浪背景、ELX 定制 SVG 徽标、SU-CRAFT 去敏专栏、Elx-Skill 二级小博客详情页、实战指南双视图切换、增强阅读器、关于我社交矩阵与小采访弹窗）并本地修复验证 `BUG-20260823-01`；初始化 ELX Level 1 并完成 `corepack pnpm check`、实机波浪逐帧验收与文档收尾，未推送或部署。
 - 2026-08-23：`REQ-20260823-01` 已发布到 GitHub `main@5c6c483`，Netlify 部署状态为 `ready`，真实生产域名仅保留两篇 ELX 内容；同时确认公开文档与 SEO 仍指向失效旧域名，登记 `BUG-20260823-01`，本次不扩大范围修复。
 - 2026-08-23：完成 `REQ-20260823-01`。3 篇初始示范文章已删除，页面、RSS、sitemap 和静态详情路由只保留 ELX Level 与 ELX-CNCOLOR；完整本地质量门禁通过，Push 与自动生产部署仍待执行前确认。

@@ -3,7 +3,7 @@
 ## 文档信息
 
 - ID：BUG-20260823-01
-- 状态：Verified
+- 状态：Closed
 - 创建日期：2026-08-23
 - 更新日期：2026-12-21
 - 关联产品：[`PRD.md`](PRD.md)
@@ -43,7 +43,8 @@ README、canonical、sitemap、robots 和 RSS 使用当前有效的正式生产�
 - 2026-08-23：旧域名首页、sitemap、两个当前内容详情均返回 404。
 - 2026-08-23：`https://eelex-journal-hub.netlify.app/`、其 sitemap 与两个当前内容详情均返回 200。
 - Netlify 当前生产部署与 GitHub `main@5c6c483` 一致，说明本次文章删除部署成功，404 不是本次构建失败导致。
+- 2026-12-21 生产复验：GitHub `main@97f50a8` 自动触发 Netlify 生产部署 `6b281a837466e4b985832e5e`（`state: ready`，耗时 29 秒，发布 20 个静态页与 165 个资源）。实测 `https://eelex-journal-hub.netlify.app/sitemap.xml` 全部 17 个 URL 以及 `/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 均返回 HTTP 200；首页 canonical、`robots.txt`、`sitemap.xml` 与 `rss.xml` 均已指向 `https://eelex-journal-hub.netlify.app/` 且不再包含 `harmonious-sprite-8b742a.netlify.app`。
 
 ## 遗留问题
 
-- 2026-12-21 修复补充（关联 `REQ-20261221-01`）：已将 `src/site/seo.ts` 中的 `siteUrl` 与 `README.md` 在线阅读链接统一更新为 `https://eelex-journal-hub.netlify.app/`，并更新 `src/app/sitemap.ts` 与 `tests/seo.test.ts` 通过本地静态构建与测试验证；待用户另行授权推送并完成线上生产回读后将本缺陷关闭为 `Closed`。
+- 无（2026-12-21 已随 `REQ-20261221-01` 完成线上发布与全量回读验证，缺陷关闭为 `Closed`）。

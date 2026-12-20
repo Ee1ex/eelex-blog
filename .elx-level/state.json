@@ -3,9 +3,9 @@
   "workflow_version": "3.1",
   "project_id": "eelex-blog-preview-shuwu-761ec23b",
   "level": 1,
-  "stage": "implementation",
+  "stage": "completed",
   "gate": null,
-  "status": "in_progress",
+  "status": "completed",
   "risk": "R1",
   "execution_policy": "AUTO",
   "permissions": {
@@ -26,12 +26,14 @@
       "docs/elx-level/STATUS.md"
     ],
     "out_of_scope": "无后端/数据库/登录/支付/简历内容/SU-CRAFT价格与用户数/远程推送部署",
-    "next_step": "完成前端实现、测试同步、实机波浪动效验收与 pnpm check"
+    "next_step": "生产已上线（Netlify deploy 6b281a837466e4b985832e5e）并完成全路由复验与 BUG-20260823-01 关闭"
   },
   "artifacts": [
     "docs/PRD.md",
     "docs/REQ-20261221-01-d1-portal-upgrade.md",
-    "docs/DEV-20261221-01-d1-portal-upgrade.md"
+    "docs/DEV-20261221-01-d1-portal-upgrade.md",
+    "docs/PROG-20261221.md",
+    "docs/BUG-20260823-01-stale-netlify-domain.md"
   ],
   "verifications": [
     {
@@ -55,11 +57,11 @@
     "repository": true,
     "branch": "codex/study-to-blog-draft-20261121",
     "skill_created_branch": false,
-    "last_commit": "ccb777d"
+    "last_commit": "97f50a8"
   },
   "remote": {
-    "name": null,
-    "url": null,
+    "name": "origin",
+    "url": "https://github.com/Ee1ex/eelex-blog.git",
     "draft_pr": null
   },
   "history": [
@@ -73,7 +75,15 @@
       "stage": "implementation",
       "task_id": "REQ-20261221-01",
       "at": "2026-12-20T17:54:42.651102Z"
+    },
+    {
+      "event": "release_completed",
+      "stage": "completed",
+      "task_id": "REQ-20261221-01",
+      "commit": "97f50a8",
+      "deploy_id": "6b281a837466e4b985832e5e",
+      "at": "2026-12-20T18:16:03.166462Z"
     }
   ],
-  "updated_at": "2026-12-20T18:11:39.154249Z"
+  "updated_at": "2026-12-20T18:16:03.166462Z"
 }

@@ -49,7 +49,8 @@
 - `corepack pnpm check`（Prettier、Next typegen + TypeScript、ESLint、13 份 Vitest 共 41 项测试、Next.js 16 静态导出 23 个页面至 `out/`）通过，并由 `elx-level` `workflow.py verify` 绑定当前任务与文件指纹记录。
 - 浏览器实机验收（`1440×900` 桌面与 `390×844` 移动端）：全部 6 个频道页面与 `/skills/elx-level` 渲染完整、无横向溢出、无坏图；连续 3.75 秒 6 帧序列图确认顶部与底部双层淡蓝 SVG 波浪平滑流动，解决 Windows `MinAnimate=0` 导致纯 CSS 波浪静止的问题。
 - 已修复手机 390px 顶栏品牌名裁切问题并复截确认完整显示 `Eelex Blog`。
+- 生产发布与线上回读：经用户本地验收并授权上线后，已合入并推送 `main@97f50a8`，Netlify 生产部署 `6b281a837466e4b985832e5e` 状态为 `ready`；线上 `sitemap.xml` 全部 17 个 URL 及 `/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 均实测返回 HTTP 200，同步关闭 `BUG-20260823-01`。
 
 ## 遗留问题
 
-- 暂无（远程推送与生产部署留待用户验收本地结果后另行授权）。
+- 无（已完成生产部署与线上全路由验收）。

@@ -41,6 +41,14 @@
       "at": "2026-12-20T18:03:52.084326Z",
       "task_id": "ae488ba6ff847046b49408e057d9f0fc9ea01019abd6899f2b6bc6a357c8f172",
       "fingerprint": "6fa7f57f716eae9c3aab6632c896d3b542e5add9f383394fbbb4434987a07898"
+    },
+    {
+      "command": "corepack.cmd pnpm check",
+      "status": "passed",
+      "exit_code": 0,
+      "at": "2026-12-20T18:11:39.154214Z",
+      "task_id": "ae488ba6ff847046b49408e057d9f0fc9ea01019abd6899f2b6bc6a357c8f172",
+      "fingerprint": "c750dc92ea417d7423037c5f8459e3e694d06c8610766f71fc0610c65ef74930"
     }
   ],
   "git": {
@@ -67,5 +75,5 @@
       "at": "2026-12-20T17:54:42.651102Z"
     }
   ],
-  "updated_at": "2026-12-20T18:03:52.084371Z"
+  "updated_at": "2026-12-20T18:11:39.154249Z"
 }
