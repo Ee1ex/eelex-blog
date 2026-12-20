@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { NavIcon } from "./nav-icon";
 
 type Theme = "light" | "dark" | "system";
-type Wallpaper = "banner" | "solid";
+type Wallpaper = "waves" | "banner" | "solid";
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -28,13 +28,19 @@ export function DisplaySettings({
   open: boolean;
 }) {
   const [theme, setTheme] = useState<Theme>("system");
-  const [wallpaper, setWallpaper] = useState<Wallpaper>("solid");
+  const [wallpaper, setWallpaper] = useState<Wallpaper>("waves");
 
   useEffect(() => {
     const savedTheme = (localStorage.getItem("eelex-theme") ??
       "system") as Theme;
-    const savedWallpaper = (localStorage.getItem("eelex-wallpaper") ??
-      "solid") as Wallpaper;
+    const rawWallpaper = localStorage.getItem("eelex-wallpaper");
+    const savedWallpaper: Wallpaper =
+      rawWallpaper === "banner" ||
+      rawWallpaper === "solid" ||
+      rawWallpaper === "waves"
+        ? rawWallpaper
+        : "waves";
+
     applyTheme(savedTheme);
     document.documentElement.dataset.wallpaper = savedWallpaper;
     queueMicrotask(() => {
@@ -57,7 +63,7 @@ export function DisplaySettings({
 
   function reset() {
     chooseTheme("system");
-    chooseWallpaper("solid");
+    chooseWallpaper("waves");
   }
 
   return (
@@ -71,11 +77,11 @@ export function DisplaySettings({
         type="button"
       >
         <NavIcon name="display" />
-        显示
+        <span className="hidden sm:inline">显示</span>
       </button>
       {open ? (
         <div
-          className="eelex-popover-panel absolute right-0 z-50 mt-3 w-72 rounded-panel border border-border bg-paper p-5 shadow-[var(--eelex-shadow-panel)]"
+          className="eelex-popover-panel absolute right-0 z-50 mt-3 w-72 rounded-panel border border-border bg-paper p-5 shadow-[var(--eelex-shadow-panel-hover)]"
           id="display-settings-panel"
         >
           <div className="flex items-center justify-between gap-4">
@@ -110,8 +116,8 @@ export function DisplaySettings({
             <legend className="text-xs font-medium tracking-[0.06em] text-muted uppercase">
               背景
             </legend>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              {(["banner", "solid"] as const).map((value) => (
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {(["waves", "banner", "solid"] as const).map((value) => (
                 <button
                   aria-pressed={wallpaper === value}
                   className="eelex-setting-option"
@@ -119,7 +125,13 @@ export function DisplaySettings({
                   onClick={() => chooseWallpaper(value)}
                   type="button"
                 >
-                  {value === "banner" ? "横幅壁纸" : "纯色背景"}
+                  {
+                    {
+                      waves: "动态波浪",
+                      banner: "横幅壁纸",
+                      solid: "纯色背景",
+                    }[value]
+                  }
                 </button>
               ))}
             </div>

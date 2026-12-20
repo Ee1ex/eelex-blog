@@ -6,7 +6,9 @@
 
 | 类型 | 当前文档 | 状态 | 用途 |
 | --- | --- | --- | --- |
-| PRD | [`PRD.md`](PRD.md) | Approved | 当前有效的产品基线 |
+| PRD | [`PRD.md`](PRD.md) | Approved | 当前有效的产品基线（v1.2） |
+| REQ（D1 六频道升级） | [`REQ-20261221-01-d1-portal-upgrade.md`](REQ-20261221-01-d1-portal-upgrade.md) | Done | 淡蓝动态波浪背景、ELX 徽标、六频道导航、SU-CRAFT/Elx-Skill/实战指南/模型/关于我与域名修复 |
+| DEV（D1 六频道升级） | [`DEV-20261221-01-d1-portal-upgrade.md`](DEV-20261221-01-d1-portal-upgrade.md) | Approved | D1 六频道静态站点升级技术方案与波浪驱动根因方案 |
 | REQ（移除示范文章） | [`REQ-20260823-01-remove-demo-articles.md`](REQ-20260823-01-remove-demo-articles.md) | Done | 删除 3 篇初始示范文章，仅保留两篇 ELX 正式内容 |
 | REQ（Eelex Blog 改名） | [`REQ-20260820-06-eelex-blog-rename.md`](REQ-20260820-06-eelex-blog-rename.md) | Done | 正式品牌、包名与目标仓库身份统一 |
 | REQ（静态滚动横幅） | [`REQ-20260820-05-static-scrolling-banner.md`](REQ-20260820-05-static-scrolling-banner.md) | Done | 取消波浪、底部同色渐隐与随页面滚动消失 |
@@ -55,10 +57,11 @@
 | PROG（2026-08-11） | [`PROG-20260811.md`](PROG-20260811.md) | Active | 首页编辑型视觉 Demo 进度、验证证据和下一步 |
 | PROG（2026-08-20） | [`PROG-20260820.md`](PROG-20260820.md) | Completed | 参考博客体验改造进度与验证证据 |
 | PROG（2026-08-23） | [`PROG-20260823.md`](PROG-20260823.md) | Completed | 移除初始示范文章的实施、发布与生产验收证据 |
+| PROG（2026-12-21） | [`PROG-20261221.md`](PROG-20261221.md) | Completed | D1 六频道静态站点升级、淡蓝动态波浪背景与域名修复实施与验收 |
 | PROG（2026-11-21） | [`PROG-20261121.md`](PROG-20261121.md) | Local preview | 两篇书屋学习笔记的本地预览、逐节配图与验证 |
 | BUG | [`BUG-20260724-01-windows-line-endings-break-format-check.md`](BUG-20260724-01-windows-line-endings-break-format-check.md) | Closed | Windows Git checkout 换行缺陷已通过 `.gitattributes` 修复并完成 `main` 根目录终验 |
 | BUG | [`BUG-20260725-01-netlify-stale-lab-route.md`](BUG-20260725-01-netlify-stale-lab-route.md) | Closed | Netlify Next 构建产物保留已删除的 `/lab` 路由，已通过静态导出修复 |
-| BUG | [`BUG-20260823-01-stale-netlify-domain.md`](BUG-20260823-01-stale-netlify-domain.md) | Confirmed | README 与 SEO 仍指向返回 404 的旧 Netlify 域名，待独立修复 |
+| BUG | [`BUG-20260823-01-stale-netlify-domain.md`](BUG-20260823-01-stale-netlify-domain.md) | Verified | README 与 SEO 基址已更新为 `https://eelex-journal-hub.netlify.app/` 并通过本地构建与测试，待上线复验关闭 |
 
 ## 文档分类
 
@@ -177,6 +180,7 @@ Phase 完成时，PROG 还必须追加 Phase 目标、DoD 逐项结果、验证�
 
 ## 变更记录
 
+- 2026-12-21：完成 `REQ-20261221-01`（D1 六频道静态站点升级、淡蓝无缝动态 SVG 波浪背景、ELX 定制 SVG 徽标、SU-CRAFT 去敏专栏、Elx-Skill 二级小博客详情页、实战指南双视图切换、增强阅读器、关于我社交矩阵与小采访弹窗）并本地修复验证 `BUG-20260823-01`；初始化 ELX Level 1 并完成 `corepack pnpm check`、实机波浪逐帧验收与文档收尾，未推送或部署。
 - 2026-08-23：`REQ-20260823-01` 已发布到 GitHub `main@5c6c483`，Netlify 部署状态为 `ready`，真实生产域名仅保留两篇 ELX 内容；同时确认公开文档与 SEO 仍指向失效旧域名，登记 `BUG-20260823-01`，本次不扩大范围修复。
 - 2026-08-23：完成 `REQ-20260823-01`。3 篇初始示范文章已删除，页面、RSS、sitemap 和静态详情路由只保留 ELX Level 与 ELX-CNCOLOR；完整本地质量门禁通过，Push 与自动生产部署仍待执行前确认。
 - 2026-08-23：用户确认 `REQ-20260823-01`，删除 3 篇初始示范文章，仅保留 ELX Level 与 ELX-CNCOLOR；以 GitHub `main@bef6d3a` 为实施基线，Push 与自动生产部署仍待执行前确认。

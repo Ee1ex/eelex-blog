@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![MDX](https://img.shields.io/badge/Content-MDX-fcb32c?logo=mdx&logoColor=111111)
 
-[在线阅读](https://harmonious-sprite-8b742a.netlify.app/) · [浏览文章](https://harmonious-sprite-8b742a.netlify.app/#content) · [查看源码](https://github.com/Ee1ex/eelex-blog)
+[在线阅读](https://eelex-journal-hub.netlify.app/) · [浏览文章](https://eelex-journal-hub.netlify.app/#content) · [查看源码](https://github.com/Ee1ex/eelex-blog)
 
 Eelex Blog 用本地 MDX 管理文章、学习笔记与工具分享，把内容发现、沉浸阅读和静态发布收拢在一个轻量仓库中。它没有账号、数据库或 CMS，内容和代码一起版本化，构建后可以直接部署为静态站点。
 

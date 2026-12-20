@@ -26,7 +26,7 @@ async function loadSeoRoutes() {
     : undefined;
 }
 
-describe("Phase 6 SEO metadata", () => {
+describe("SEO metadata 与生产域名契约（BUG-20260823-01 修复）", () => {
   it("提供统一的站点名称、默认简介和标题规则", async () => {
     const seo = await loadSeoModule();
 
@@ -64,26 +64,30 @@ describe("Phase 6 SEO metadata", () => {
     });
   });
 
-  it("生成不含已取消实验室的 canonical、sitemap 与 robots", async () => {
+  it("生成指向正式生产域名的 canonical、sitemap 与 robots", async () => {
     const seo = await loadSeoModule();
     const routes = await loadSeoRoutes();
     const sitemap = routes?.sitemap.default?.();
     const robots = routes?.robots.default?.();
 
-    expect(seo?.siteUrl?.href).toBe(
-      "https://harmonious-sprite-8b742a.netlify.app/",
+    expect(seo?.siteUrl?.href).toBe("https://eelex-journal-hub.netlify.app/");
+    const urls = sitemap?.map((entry) => entry.url) ?? [];
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/");
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/su-craft");
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/skills");
+    expect(urls).toContain(
+      "https://eelex-journal-hub.netlify.app/skills/elx-level",
     );
-    expect(sitemap?.map((entry) => entry.url)).toEqual([
-      "https://harmonious-sprite-8b742a.netlify.app/",
-      "https://harmonious-sprite-8b742a.netlify.app/about",
-      "https://harmonious-sprite-8b742a.netlify.app/content/llm-wiki-notes-with-sources",
-      "https://harmonious-sprite-8b742a.netlify.app/content/tim-first-video",
-      "https://harmonious-sprite-8b742a.netlify.app/content/elx-cncolor",
-      "https://harmonious-sprite-8b742a.netlify.app/content/elx-level-project-workflow",
-    ]);
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/guides");
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/models");
+    expect(urls).toContain("https://eelex-journal-hub.netlify.app/about");
+    expect(urls).toContain(
+      "https://eelex-journal-hub.netlify.app/content/elx-cncolor",
+    );
+    expect(urls).not.toContain("https://eelex-journal-hub.netlify.app/lab");
     expect(robots).toMatchObject({
       rules: { allow: "/", userAgent: "*" },
-      sitemap: "https://harmonious-sprite-8b742a.netlify.app/sitemap.xml",
+      sitemap: "https://eelex-journal-hub.netlify.app/sitemap.xml",
     });
   });
 });

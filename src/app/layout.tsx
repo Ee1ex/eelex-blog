@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { AmbientWaves } from "../components/ambient-waves";
 import { BannerWallpaper } from "../components/banner-wallpaper";
+import { DiscoverySurvey } from "../components/discovery-survey";
+import { RouteScrollReset } from "../components/route-scroll-reset";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import { RouteScrollReset } from "../components/route-scroll-reset";
 import { getAllContent } from "../content/repository";
 import { defaultDescription, siteName, siteUrl } from "../site/seo";
 
@@ -27,15 +29,17 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('eelex-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=d;document.documentElement.dataset.themePreference=t;document.documentElement.dataset.wallpaper=localStorage.getItem('eelex-wallpaper')||'solid'}catch(e){}",
+              "try{var t=localStorage.getItem('eelex-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=d;document.documentElement.dataset.themePreference=t;var w=localStorage.getItem('eelex-wallpaper');document.documentElement.dataset.wallpaper=(w==='banner'||w==='solid'||w==='waves')?w:'waves'}catch(e){}",
           }}
         />
       </head>
       <body>
         <RouteScrollReset />
+        <AmbientWaves />
         <BannerWallpaper />
         <SiteHeader items={items} />
         {children}
+        <DiscoverySurvey />
         <SiteFooter />
       </body>
     </html>

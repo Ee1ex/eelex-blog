@@ -3,175 +3,114 @@ import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import AboutPage from "../src/app/about/page";
+import GuidesPage from "../src/app/guides/page";
+import ModelsPage from "../src/app/models/page";
 import Home from "../src/app/page";
+import SkillDetailPage from "../src/app/skills/[slug]/page";
+import SkillsPage from "../src/app/skills/page";
+import SuCraftPage from "../src/app/su-craft/page";
 import { ContentCard } from "../src/components/content-card";
 import { getAllContent } from "../src/content/repository";
+import { allSkills } from "../src/site/skills";
 
-function readJpegDimensions(path: string) {
-  const bytes = readFileSync(path);
-  let offset = 2;
-
-  while (offset < bytes.length) {
-    if (bytes[offset] !== 0xff) {
-      offset += 1;
-      continue;
-    }
-    const marker = bytes[offset + 1];
-    const length = bytes.readUInt16BE(offset + 2);
-    if (marker >= 0xc0 && marker <= 0xc3) {
-      return {
-        height: bytes.readUInt16BE(offset + 5),
-        width: bytes.readUInt16BE(offset + 7),
-      };
-    }
-    offset += 2 + length;
-  }
-
-  throw new Error(`无法读取 JPEG 尺寸：${path}`);
-}
-
-describe("REQ-20260820-01 参考博客体验", () => {
-  it("首页使用三栏知识库壳与固定单列封面内容流", () => {
+describe("REQ-20261221-01 D1 六频道静态站点升级", () => {
+  it("首页使用三栏知识库壳、置顶入口、双视图内容发现与无敏感统计", () => {
     const markup = renderToStaticMarkup(<Home />);
-    const card = renderToStaticMarkup(
-      <ContentCard item={getAllContent()[0]} />,
+    const listCard = renderToStaticMarkup(
+      <ContentCard item={getAllContent()[0]} layout="list" />,
+    );
+    const gridCard = renderToStaticMarkup(
+      <ContentCard item={getAllContent()[0]} layout="grid" />,
     );
 
     expect(markup).toContain("eelex-knowledge-layout");
     expect(markup).toContain("eelex-profile-sidebar");
     expect(markup).toContain("eelex-site-stats");
+    expect(markup).toContain("独立工具创作者 · 内容分享者");
+    expect(markup).toContain("单列");
+    expect(markup).toContain("两列");
     expect(markup).not.toContain("日历");
-    expect(card).toContain("eelex-cover");
-    expect(card).toContain(getAllContent()[0].publishedAt);
+    expect(markup).not.toContain("128");
+    expect(markup).not.toContain("永久会员");
+    expect(listCard).toContain("eelex-cover");
+    expect(gridCard).toContain("阅读全文 →");
   });
 
-  it("公开导航包含归档、项目、反馈、搜索和显示设置", () => {
-    const header = [
-      "src/components/site-header.tsx",
-      "src/components/global-search.tsx",
-      "src/components/display-settings.tsx",
-    ]
-      .map((file) => readFileSync(file, "utf8"))
-      .join("\n");
+  it("SU-CRAFT 专栏不含价格与后台用户统计，仅展示核心功能与微信咨询", () => {
+    const markup = renderToStaticMarkup(<SuCraftPage />);
 
-    expect(header).toContain('href="/archive"');
-    expect(header).toContain("项目");
-    expect(header).toContain("反馈");
-    expect(header).toContain("搜索");
-    expect(header).toContain("显示设置");
-    expect(header).not.toContain("API 中转");
-    expect(header).not.toContain("商店");
+    expect(markup).toContain("SU-CRAFT");
+    expect(markup).toContain("elx7788");
+    expect(markup).toContain("复制微信号");
+    expect(markup).not.toContain("¥128");
+    expect(markup).not.toContain("26 位");
+    expect(markup).not.toContain("永久会员");
+    expect(markup).not.toContain("面试官");
   });
 
-  it("导航弹层共享互斥状态并支持空白点击和 Escape 关闭", () => {
-    const source = readFileSync("src/components/site-header.tsx", "utf8");
-
-    expect(source).toContain('type OpenMenu = "projects" | "about"');
-    expect(source).toContain('document.addEventListener("pointerdown"');
-    expect(source).toContain('event.key === "Escape"');
-    expect(source).toContain("setOpenMenu(null)");
-    expect(source).toContain('href="/archive"');
-    expect(source).toContain("publicProfile.feedback.href");
-  });
-
-  it("公告保持显示且不提供关闭入口", () => {
-    const source = readFileSync("src/components/announcement-card.tsx", "utf8");
-
-    expect(source).not.toContain("关闭公告");
-    expect(source).not.toContain("setVisible");
-  });
-
-  it("导航提供语义图标且项目与关于弹层都向右展开", () => {
-    const source = readFileSync("src/components/site-header.tsx", "utf8");
-
-    expect(source).toContain("NavIcon");
-    expect(source).toContain('<NavIcon name="home"');
-    expect(source).toContain('<NavIcon name="project"');
-    expect(source).toContain('<NavIcon name="about"');
-    expect(source).toContain('id="projects-menu"');
-    expect(source).toContain('id="about-menu"');
-    expect(source).not.toContain(
-      'className="eelex-popover-panel absolute right-0',
+  it("Elx-Skill 提供图文大卡目录与独立二级小博客详情页", async () => {
+    const catalog = renderToStaticMarkup(<SkillsPage />);
+    const detail = renderToStaticMarkup(
+      await SkillDetailPage({ params: Promise.resolve({ slug: "elx-level" }) }),
     );
-  });
 
-  it("GitHub 入口使用 GitHub.com 官方 Invertocat 图标路径", () => {
-    const source = readFileSync("src/components/nav-icon.tsx", "utf8");
-
-    expect(source).toContain("M16 0C7.16 0 0 7.16 0 16");
-    expect(source).toContain('viewBox="0 0 32 32"');
-    expect(source).not.toContain("M9 19c-4.5 1.4-4.5-2.5-6-3");
-  });
-
-  it("横幅壁纸使用用户图片、同色渐隐并随页面滚动消失", () => {
-    const layout = readFileSync("src/app/layout.tsx", "utf8");
-    const banner = readFileSync("src/components/banner-wallpaper.tsx", "utf8");
-    const styles = readFileSync("src/app/globals.css", "utf8");
-
-    expect(existsSync("public/eelex-banner-wallpaper.jpg")).toBe(true);
-    expect(layout).toContain("BannerWallpaper");
-    expect(banner).not.toContain("<svg");
-    expect(banner).not.toContain("<use");
-    expect(styles).toContain('url("/eelex-banner-wallpaper.jpg")');
-    expect(styles).not.toContain("eelex-banner-waves");
-    expect(styles).not.toContain("@keyframes eelex-wave-shift");
-    expect(styles).not.toContain("eelex-wave-layer");
-    expect(styles).toMatch(
-      /\.eelex-banner-wallpaper\s*\{[\s\S]*?position:\s*absolute;/,
+    expect(catalog).toContain("Elx-Skill");
+    expect(catalog).toContain(`共 ${allSkills.length} 款`);
+    expect(catalog).toContain('href="/skills/elx-level"');
+    expect(catalog).toContain("复制安装命令");
+    expect(detail).toContain("elx-level");
+    expect(detail).toContain(
+      "git clone https://github.com/Ee1ex/elx-level.git",
     );
-    expect(styles).toMatch(
-      /\.eelex-banner-scrim\s*\{[\s\S]*?var\(--eelex-color-canvas\)\s*100%/,
-    );
-    expect(styles).toContain("height: 36rem");
-    expect(styles).toContain("padding-top: 29rem");
-    expect(readJpegDimensions("public/eelex-banner-wallpaper.jpg")).toEqual({
-      height: 521,
-      width: 1200,
-    });
+    expect(detail).toContain("核心能力与使用效果");
+    expect(detail).toContain("快速上手示例");
   });
 
-  it("背景缺省值与恢复默认均为纯色", () => {
+  it("实战指南、模型推荐与关于我页面渲染完整且不含简历内容", () => {
+    const guides = renderToStaticMarkup(<GuidesPage />);
+    const models = renderToStaticMarkup(<ModelsPage />);
+    const about = renderToStaticMarkup(<AboutPage />);
+
+    expect(guides).toContain("实战指南");
+    expect(guides).toContain("两列");
+    expect(guides).toContain("单列");
+    expect(models).toContain("模型推荐");
+    expect(about).toContain("哔哩哔哩 · わ小米粥");
+    expect(about).toContain("微信（合作与产品咨询）");
+    expect(about).toContain("eelex0324@gmail.com");
+    expect(about).not.toContain("打印 / 导出 A4 PDF");
+    expect(about).not.toContain("广东工业大学");
+  });
+
+  it("背景默认启用动态波浪并保留横幅壁纸与纯色背景切换", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
     const settings = readFileSync(
       "src/components/display-settings.tsx",
       "utf8",
     );
+    const waves = readFileSync("src/components/ambient-waves.tsx", "utf8");
 
-    expect(layout).toContain(
-      "localStorage.getItem('eelex-wallpaper')||'solid'",
-    );
-    expect(settings).toContain('useState<Wallpaper>("solid")');
-    expect(settings).toContain('chooseWallpaper("solid")');
+    expect(layout).toContain("AmbientWaves");
+    expect(layout).toContain("BannerWallpaper");
+    expect(layout).toContain(":'waves'");
+    expect(settings).toContain('useState<Wallpaper>("waves")');
+    expect(settings).toContain("动态波浪");
+    expect(settings).toContain("横幅壁纸");
+    expect(settings).toContain("纯色背景");
+    expect(waves).toContain("requestAnimationFrame");
+    expect(waves).toContain("translate3d");
   });
 
-  it("提供归档、搜索结果与 RSS 静态入口", () => {
+  it("提供归档、搜索结果、RSS 与文章详情增强阅读器", () => {
+    const detail = readFileSync("src/app/content/[slug]/page.tsx", "utf8");
+
     expect(existsSync("src/app/archive/page.tsx")).toBe(true);
     expect(existsSync("src/app/search/page.tsx")).toBe(true);
     expect(existsSync("src/app/rss.xml/route.ts")).toBe(true);
-  });
-
-  it("文章详情保留日期并提供复制链接与相邻文章", () => {
-    const detail = readFileSync("src/app/content/[slug]/page.tsx", "utf8");
-
-    expect(detail).toContain("publishedAt");
+    expect(detail).toContain("ReaderToolbar");
+    expect(detail).toContain("getContentSourceBySlug");
     expect(detail).toContain("CopyLinkButton");
     expect(detail).toContain("getAdjacentContent");
-    expect(detail).not.toContain("分享海报");
-    expect(detail).not.toContain("日历");
-  });
-
-  it("删除评论、布局切换与全屏透明壁纸", () => {
-    const source = [
-      "src/components/site-header.tsx",
-      "src/components/display-settings.tsx",
-    ]
-      .filter(existsSync)
-      .map((file) => readFileSync(file, "utf8"))
-      .join("\n");
-
-    expect(source).not.toContain("评论系统");
-    expect(source).not.toContain("全屏透明");
-    expect(source).not.toContain("文章布局");
-    expect(source).not.toContain("网格");
   });
 });

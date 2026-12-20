@@ -11,22 +11,22 @@ const globalStylesPath = fileURLToPath(
 const globalStyles = readFileSync(globalStylesPath, "utf8");
 
 const semanticTokens = {
-  "--eelex-color-canvas": "#f5f5f5",
+  "--eelex-color-canvas": "#eef4fb",
   "--eelex-color-surface": "#ffffff",
-  "--eelex-color-ink": "#0a0a0a",
-  "--eelex-color-graphite": "#171717",
-  "--eelex-color-muted": "#6b6b6b",
-  "--eelex-color-ash": "#8a8a8a",
-  "--eelex-color-border": "#e5e5e5",
-  "--eelex-color-accent": "#171717",
-  "--eelex-color-focus": "#525252",
-  "--eelex-color-category-all": "#171717",
-  "--eelex-color-category-article": "#313131",
-  "--eelex-color-category-note": "#525252",
-  "--eelex-color-category-tool": "#404040",
-  "--eelex-color-category-article-soft": "#f2f2f2",
-  "--eelex-color-category-note-soft": "#ededed",
-  "--eelex-color-category-tool-soft": "#f0f0f0",
+  "--eelex-color-ink": "#0b1220",
+  "--eelex-color-graphite": "#2e3b4e",
+  "--eelex-color-muted": "#505e73",
+  "--eelex-color-ash": "#6b7a90",
+  "--eelex-color-border": "#dbe5f1",
+  "--eelex-color-accent": "#131c2b",
+  "--eelex-color-focus": "#3b4b63",
+  "--eelex-color-category-all": "#131c2b",
+  "--eelex-color-category-article": "#263447",
+  "--eelex-color-category-note": "#384a63",
+  "--eelex-color-category-tool": "#2e4057",
+  "--eelex-color-category-article-soft": "#eaf1fa",
+  "--eelex-color-category-note-soft": "#e6eef8",
+  "--eelex-color-category-tool-soft": "#e8f0f9",
   "--eelex-font-display":
     '"Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif',
   "--eelex-font-sans":
@@ -34,26 +34,26 @@ const semanticTokens = {
   "--eelex-font-mono":
     '"Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace',
   "--eelex-text-display": "clamp(2.25rem, 5vw, 3rem)",
-  "--eelex-text-page-title": "clamp(2.25rem, 5vw, 3rem)",
+  "--eelex-text-page-title": "clamp(2rem, 4.2vw, 2.75rem)",
   "--eelex-text-section-title": "clamp(1.25rem, 2vw, 1.5rem)",
   "--eelex-text-body": "0.875rem",
   "--eelex-text-small": "0.875rem",
   "--eelex-text-meta": "0.75rem",
-  "--eelex-leading-tight": "1.1",
-  "--eelex-leading-body": "1.5",
+  "--eelex-leading-tight": "1.15",
+  "--eelex-leading-body": "1.6",
   "--eelex-space-page-inline": "clamp(0.75rem, 2vw, 1.5rem)",
   "--eelex-space-section": "clamp(3rem, 7vw, 5rem)",
   "--eelex-space-stack": "1.5rem",
-  "--eelex-radius-control": "18px",
-  "--eelex-radius-input": "18px",
-  "--eelex-radius-panel": "24px",
-  "--eelex-width-wide": "90rem",
+  "--eelex-radius-control": "12px",
+  "--eelex-radius-input": "12px",
+  "--eelex-radius-panel": "20px",
+  "--eelex-width-wide": "85rem",
   "--eelex-width-reading": "48rem",
   "--eelex-width-toc": "15rem",
   "--eelex-duration-fast": "120ms",
-  "--eelex-duration-base": "180ms",
-  "--eelex-duration-slow": "240ms",
-  "--eelex-ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+  "--eelex-duration-base": "200ms",
+  "--eelex-duration-slow": "260ms",
+  "--eelex-ease-standard": "cubic-bezier(0.22, 1, 0.36, 1)",
 } as const;
 
 const tailwindMappings = {
@@ -128,7 +128,7 @@ function contrastRatio(foreground: string, background: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-describe("Phase 2 设计 token", () => {
+describe("设计 token 契约（v1.2 淡蓝氛围主题）", () => {
   it("在 :root 中定义唯一的语义值", () => {
     expect(globalStyles).toContain('@import "tailwindcss";');
     expect(globalStyles).toMatch(/:root\s*{/);

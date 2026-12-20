@@ -3,9 +3,9 @@
 ## 文档信息
 
 - ID：BUG-20260823-01
-- 状态：Confirmed
+- 状态：Verified
 - 创建日期：2026-08-23
-- 更新日期：2026-08-23
+- 更新日期：2026-12-21
 - 关联产品：[`PRD.md`](PRD.md)
 - 发现来源：[`REQ-20260823-01-remove-demo-articles.md`](REQ-20260823-01-remove-demo-articles.md) 发布后生产验收
 
@@ -46,5 +46,4 @@ README、canonical、sitemap、robots 和 RSS 使用当前有效的正式生产�
 
 ## 遗留问题
 
-- 尚未批准或实施公开基址修复。
-- 修复前 README 的在线阅读链接和生成的 canonical/sitemap/robots/RSS 仍会指向失效域名。
+- 2026-12-21 修复补充（关联 `REQ-20261221-01`）：已将 `src/site/seo.ts` 中的 `siteUrl` 与 `README.md` 在线阅读链接统一更新为 `https://eelex-journal-hub.netlify.app/`，并更新 `src/app/sitemap.ts` 与 `tests/seo.test.ts` 通过本地静态构建与测试验证；待用户另行授权推送并完成线上生产回读后将本缺陷关闭为 `Closed`。

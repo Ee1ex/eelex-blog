@@ -2,7 +2,7 @@ export const siteName = "Eelex Blog";
 
 export const defaultDescription = "一个关于代码、设计与学习的个人空间。";
 
-export const siteUrl = new URL("https://harmonious-sprite-8b742a.netlify.app/");
+export const siteUrl = new URL("https://eelex-journal-hub.netlify.app/");
 
 export function createPageTitle(title: string) {
   return title === siteName ? siteName : `${title} | ${siteName}`;

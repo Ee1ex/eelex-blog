@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ContentDiscovery } from "../components/content-discovery";
-import { ProfileSidebar, SiteStats } from "../components/knowledge-sidebars";
+import { KnowledgeFrame } from "../components/knowledge-sidebars";
 import { getAllContent } from "../content/repository";
 import { defaultDescription, siteName } from "../site/seo";
+import { allSkills } from "../site/skills";
+import { sucraftInfo } from "../site/sucraft";
 
 export const metadata: Metadata = {
   title: siteName,
@@ -15,19 +18,42 @@ export default function Home() {
   const items = getAllContent();
 
   return (
-    <main
-      className="eelex-home-shell mx-auto max-w-[var(--eelex-width-wide)] px-[var(--eelex-space-page-inline)] py-5"
-      id="main-content"
-      tabIndex={-1}
-    >
+    <KnowledgeFrame items={items}>
       <h1 className="sr-only">Eelex 的个人知识库</h1>
-      <div className="eelex-knowledge-layout grid gap-4 lg:grid-cols-[15.5rem_minmax(0,1fr)_14rem] lg:items-start">
-        <ProfileSidebar items={items} />
-        <section className="min-w-0" id="content">
-          <ContentDiscovery items={items} />
-        </section>
-        <SiteStats />
+      <div className="mb-4 grid gap-3 sm:grid-cols-2">
+        <Link
+          className="eelex-interactive-card flex flex-col justify-between gap-2 p-4 sm:p-5"
+          href="/su-craft"
+        >
+          <div className="eelex-num flex items-center justify-between text-[11.5px] text-muted">
+            <span>PRODUCT · SKETCHUP 插件</span>
+            <span>查看功能 →</span>
+          </div>
+          <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+            SU-CRAFT：全屋定制效率插件
+          </h2>
+          <p className="text-[13px] leading-relaxed text-graphite">
+            {sucraftInfo.shortCardSummary}
+          </p>
+        </Link>
+
+        <Link
+          className="eelex-interactive-card flex flex-col justify-between gap-2 p-4 sm:p-5"
+          href="/skills"
+        >
+          <div className="eelex-num flex items-center justify-between text-[11.5px] text-muted">
+            <span>OPEN SOURCE · ELX-SKILL</span>
+            <span>0{allSkills.length} TOOLS</span>
+          </div>
+          <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+            Elx-Skill 开源集合 &amp; 兔白字幕
+          </h2>
+          <p className="text-[13px] leading-relaxed text-graphite">
+            点击每张卡片查看完整介绍、效果、仓库链接与一键复制安装命令。
+          </p>
+        </Link>
       </div>
-    </main>
+      <ContentDiscovery items={items} />
+    </KnowledgeFrame>
   );
 }

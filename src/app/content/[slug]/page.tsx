@@ -2,12 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ReaderToolbar } from "../../../components/article-reader-shell";
 import { BackToTop } from "../../../components/back-to-top";
 import { CopyLinkButton } from "../../../components/copy-link-button";
 import { TableOfContents } from "../../../components/table-of-contents";
 import {
   getAdjacentContent,
   getContentBySlug,
+  getContentSourceBySlug,
   getContentTableOfContents,
   getStaticContentParams,
 } from "../../../content/repository";
@@ -46,24 +48,32 @@ export default async function ContentPage({
   const { default: Content } = await import(`../../../../content/${slug}.mdx`);
   const tableOfContents = getContentTableOfContents(slug);
   const adjacent = getAdjacentContent(slug);
+  const rawBody = getContentSourceBySlug(slug) ?? "";
+  const markdownSource = `# ${item.title}\n\n${item.excerpt}\n\n${rawBody.trim()}`;
 
   return (
     <main className="eelex-article-shell" id="main-content" tabIndex={-1}>
       <article>
-        <Link className="eelex-outline-button" href="/#content">
-          返回内容
-        </Link>
+        <ReaderToolbar
+          backHref="/guides"
+          backLabel="← 返回实战指南"
+          crumbLabel={item.title}
+          markdownSource={markdownSource}
+        />
+
         <header className="eelex-panel mt-4 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
             <span className="eelex-soft-badge">{item.category}</span>
-            <time dateTime={item.publishedAt}>{item.publishedAt}</time>
-            <span>{item.wordCount} 字</span>
+            <time className="eelex-num" dateTime={item.publishedAt}>
+              {item.publishedAt}
+            </time>
+            <span className="eelex-num">{item.wordCount} 字</span>
             <span>约 {item.readingMinutes} 分钟</span>
           </div>
-          <h1 className="mt-5 text-[length:var(--eelex-text-page-title)] leading-[1.1] font-semibold tracking-[-0.055em] text-ink">
+          <h1 className="mt-5 text-[length:var(--eelex-text-page-title)] leading-[1.15] font-semibold tracking-[-0.04em] text-ink">
             {item.title}
           </h1>
-          <p className="mt-5 text-base leading-7 text-muted">{item.excerpt}</p>
+          <p className="mt-4 text-base leading-7 text-muted">{item.excerpt}</p>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="标签">
             {item.tags.map((tag) => (
               <li className="eelex-outline-badge" key={tag}>
@@ -72,17 +82,25 @@ export default async function ContentPage({
             ))}
           </ul>
         </header>
-        <div className="eelex-prose mt-4 rounded-panel border border-border bg-paper p-6 shadow-[var(--eelex-shadow-panel)] sm:p-10">
+
+        <div className="eelex-prose eelex-panel mt-4 p-6 sm:p-10">
           <Content />
         </div>
+
         <TableOfContents items={tableOfContents} />
+
         <footer className="eelex-panel mt-4 p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="text-xs text-muted">作者</p>
               <p className="mt-1 font-semibold text-ink">Eelex</p>
             </div>
-            <CopyLinkButton />
+            <div className="flex flex-wrap items-center gap-2">
+              <Link className="eelex-outline-button" href="/#content">
+                返回首页内容
+              </Link>
+              <CopyLinkButton />
+            </div>
           </div>
           <nav className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="相邻文章">
             {adjacent.newer ? (
