@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">2ByteASR 兔白字幕三路识别分工与硬件适配架构</title>
+  <desc id="desc">展示兔白字幕的三种识别分工：主力转写、字幕时间轴字级对齐与文字复核，以及不同电脑硬件的推荐运行方案。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="500" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">2ByteASR 兔白字幕：一次识别的三路分工架构</text>
+  <text x="56" y="98" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">不仅把话转成字，还同时解决“谁说的”“每个字在哪一毫秒”和“同音字谁听得更准”</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="336" height="176" rx="20" fill="#ffffff" stroke="#c8dcf0" stroke-width="1.5"/>
+    <rect x="80" y="160" width="96" height="26" rx="13" fill="#e6f2fa"/>
+    <text x="128" y="178" text-anchor="middle" fill="#1d6fa3" font-size="13" font-weight="700">分工 01</text>
+    <text x="80" y="218" fill="#17212b" font-size="21" font-weight="700">主力转写 + 说话人分轨</text>
+    <text x="80" y="252" fill="#475569" font-size="15">代表：MOSS · SenseVoice · Whisper</text>
+    <text x="80" y="280" fill="#475569" font-size="15">把多人对话直接分配到独立字幕轨</text>
+
+    <rect x="432" y="138" width="336" height="176" rx="20" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <rect x="456" y="160" width="96" height="26" rx="13" fill="#e2f7f2"/>
+    <text x="504" y="178" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700">分工 02</text>
+    <text x="456" y="218" fill="#17212b" font-size="21" font-weight="700">逐字时间轴对齐</text>
+    <text x="456" y="252" fill="#475569" font-size="15">代表：FireRedASR2-AED · Qwen3-Aligner</text>
+    <text x="456" y="280" fill="#475569" font-size="15">每个字标起止时间，支持吸附字界切分</text>
+
+    <rect x="808" y="138" width="336" height="176" rx="20" fill="#ffffff" stroke="#f5deb3" stroke-width="1.5"/>
+    <rect x="832" y="160" width="96" height="26" rx="13" fill="#fef3c7"/>
+    <text x="880" y="178" text-anchor="middle" fill="#b45309" font-size="13" font-weight="700">分工 03</text>
+    <text x="832" y="218" fill="#17212b" font-size="21" font-weight="700">多模型文字复核</text>
+    <text x="832" y="252" fill="#475569" font-size="15">代表：Qwen3-ASR 1.7B 等</text>
+    <text x="832" y="280" fill="#475569" font-size="15">标出写法差异，审核模式一键切换采用</text>
+
+    <rect x="56" y="352" width="1088" height="106" rx="20" fill="#17212b"/>
+    <text x="84" y="388" fill="#7dd3fc" font-size="16" font-weight="700">按你的电脑选方案（软件免费，模型在模型工坊按需下载）</text>
+    <text x="84" y="420" fill="#ffffff" font-size="15">• Windows + NVIDIA 显卡：本机三路全开（约 11 GB 模型，离线免费、分说话人、逐字对齐 + 候选对照）</text>
+    <text x="84" y="446" fill="#cbd5e1" font-size="15">• 无独显 / Mac Apple 芯片（实验版）：可选云端识别（自备 API Key）或轻量本机 SenseVoice / MLX，也可加装 CPU 对齐模型</text>
+  </g>
+
+  <path d="M392 226h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M768 226h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+</svg>

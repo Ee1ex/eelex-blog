@@ -5,6 +5,52 @@ import type { ContentListItem } from "../content/repository";
 
 export type ContentCardLayout = "list" | "grid";
 
+type CoverLabel = {
+  title: string;
+  subtitle: string;
+  tone: "ice" | "paper";
+};
+
+const guideCoverLabels: Record<string, CoverLabel> = {
+  "elx-level-project-workflow": {
+    title: "ELX Level",
+    subtitle: "四级项目工作流",
+    tone: "ice",
+  },
+  "elx-cncolor": {
+    title: "国风传统色",
+    subtitle: "111 色卡 · 配色",
+    tone: "paper",
+  },
+};
+
+function CoverTitleOverlay({
+  slug,
+  compact = false,
+}: {
+  slug: string;
+  compact?: boolean;
+}) {
+  const label = guideCoverLabels[slug];
+  if (!label) return null;
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className={`eelex-guide-cover-scrim eelex-guide-scrim-${label.tone}`}
+      />
+      <div
+        aria-hidden="true"
+        className={`eelex-guide-cover-label ${compact ? "eelex-guide-cover-compact" : ""}`}
+      >
+        <div className="eelex-guide-cover-title">{label.title}</div>
+        <div className="eelex-guide-cover-sub">{label.subtitle}</div>
+      </div>
+    </>
+  );
+}
+
 export function ContentCard({
   item,
   layout = "list",
@@ -27,11 +73,12 @@ export function ContentCard({
         >
           <Image
             alt={cover.alt}
-            className="object-cover transition-transform duration-300"
+            className="object-cover object-right transition-transform duration-300"
             fill
             sizes="(max-width: 640px) 100vw, 420px"
             src={cover.src}
           />
+          <CoverTitleOverlay slug={item.slug} />
         </Link>
         <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
           <div>
@@ -82,11 +129,12 @@ export function ContentCard({
       >
         <Image
           alt={cover.alt}
-          className="object-cover transition-transform duration-300"
+          className="object-cover object-right transition-transform duration-300"
           fill
           sizes="(max-width: 640px) 100vw, 204px"
           src={cover.src}
         />
+        <CoverTitleOverlay compact slug={item.slug} />
       </Link>
       <div className="flex min-w-0 flex-col justify-between pt-3.5 sm:pt-0.5">
         <div>

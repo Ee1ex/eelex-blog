@@ -153,7 +153,7 @@
 
 - 需要改变产品范围、内容模型、架构或 Phase 顺序时，先更新对应 `PRD/REQ/BIZ/DEV`，再实施。
 - 用户可见页面、GitHub 项目首页和公开内容只面向最终读者，不得出现开发备注、制作流程或内部验收文案。
-- 详细工程规则按需读取 `docs/ai-rules/README.md`。
+- 详细工程规则按需读取 `docs/ai-rules/README.md`；新增或改写文章、Skill 详情与封面配图时遵循 `docs/ai-rules/article-and-cover-standard.md`。
 
 ### Documentation Closeout Gate
 

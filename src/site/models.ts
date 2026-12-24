@@ -9,13 +9,13 @@ export const modelRecommendations: readonly ModelRecommendation[] = [
   {
     idx: "01",
     scene: "主 Agent 需求拆解与方案规划",
-    recommended: "Claude Sonnet / Opus · Gemini Pro",
-    note: "适合做需求对齐、边界追问与长上下文梳理；复杂改动先定结构与非目标再进入实现。",
+    recommended: "Antigravity + Gemini Neon High",
+    note: "负责需求对齐、边界追问、架构规划与长上下文梳理；复杂改动先定结构、约束与非目标，再交由工程链路落地。",
   },
   {
     idx: "02",
     scene: "工程实现与多文件改造",
-    recommended: "Codex / Claude Code + elx-level",
+    recommended: "Gemini Helium / Codex + gpt sol",
     note: "配合 elx-level 四级流程控制写入范围和验证门禁，把类型检查、测试与构建交给确定性命令。",
   },
   {
@@ -33,7 +33,7 @@ export const modelRecommendations: readonly ModelRecommendation[] = [
 ];
 
 export const sidebarWorkflowHighlights = [
-  { scene: "01 / 需求拆解与架构", stack: "Claude / Gemini Pro" },
-  { scene: "02 / 批量实现与重构", stack: "Codex + elx-level" },
+  { scene: "01 / 需求拆解与架构", stack: "Antigravity + Gemini Neon High" },
+  { scene: "02 / 批量实现与重构", stack: "Gemini Helium / Codex + gpt sol" },
   { scene: "03 / 知识归档与检索", stack: "飞书 + elx-magic-study" },
 ] as const;

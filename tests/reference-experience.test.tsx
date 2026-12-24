@@ -12,6 +12,11 @@ import SkillsPage from "../src/app/skills/page";
 import SuCraftPage from "../src/app/su-craft/page";
 import { ContentCard } from "../src/components/content-card";
 import { getAllContent } from "../src/content/repository";
+import {
+  modelRecommendations,
+  sidebarWorkflowHighlights,
+} from "../src/site/models";
+import { getSkillDocBySlug } from "../src/site/skill-docs";
 import { allSkills } from "../src/site/skills";
 
 describe("REQ-20261221-01 D1 六频道静态站点升级", () => {
@@ -65,6 +70,38 @@ describe("REQ-20261221-01 D1 六频道静态站点升级", () => {
     );
     expect(detail).toContain("核心能力与使用效果");
     expect(detail).toContain("快速上手示例");
+    expect(detail).toContain("eelex-poster-stage");
+  });
+
+  it("6 款 Skill 均具备完整 MDX 正文、多级目录与已验证的本地图片", () => {
+    for (const skill of allSkills) {
+      const doc = getSkillDocBySlug(skill.slug);
+      expect(doc.wordCount).toBeGreaterThan(250);
+      expect(doc.tableOfContents.some((item) => item.depth === 2)).toBe(true);
+      expect(doc.tableOfContents.some((item) => item.depth === 3)).toBe(true);
+    }
+  });
+
+  it("实战指南仅保留重写后的 2 篇核心文章，已删除旧学习笔记", () => {
+    const slugs = getAllContent().map((item) => item.slug);
+    expect(slugs).toEqual(["elx-cncolor", "elx-level-project-workflow"]);
+    expect(slugs).not.toContain("llm-wiki-notes-with-sources");
+    expect(slugs).not.toContain("tim-first-video");
+  });
+
+  it("模型推荐与右侧主力工作流已更新为最新主力组合", () => {
+    expect(modelRecommendations[0]?.recommended).toBe(
+      "Antigravity + Gemini Neon High",
+    );
+    expect(modelRecommendations[1]?.recommended).toBe(
+      "Gemini Helium / Codex + gpt sol",
+    );
+    expect(sidebarWorkflowHighlights[0]?.stack).toBe(
+      "Antigravity + Gemini Neon High",
+    );
+    expect(sidebarWorkflowHighlights[1]?.stack).toBe(
+      "Gemini Helium / Codex + gpt sol",
+    );
   });
 
   it("实战指南、模型推荐与关于我页面渲染完整且不含简历内容", () => {

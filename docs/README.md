@@ -7,6 +7,7 @@
 | 类型 | 当前文档 | 状态 | 用途 |
 | --- | --- | --- | --- |
 | PRD | [`PRD.md`](PRD.md) | Approved | 当前有效的产品基线（v1.2） |
+| REQ（内容重写与动态 Skill 卡片） | [`REQ-20261224-01-content-rewrite-skill-visuals-models.md`](REQ-20261224-01-content-rewrite-skill-visuals-models.md) | Done | 清理 2 篇旧笔记、重写 2 篇实战与 6 篇 Skill 长文、浅色个性化封面与官方图标、定制 SVG、写作规范沉淀与模型推荐更新（已获准上线） |
 | REQ（D1 六频道升级） | [`REQ-20261221-01-d1-portal-upgrade.md`](REQ-20261221-01-d1-portal-upgrade.md) | Done | 淡蓝动态波浪背景、ELX 徽标、六频道导航、SU-CRAFT/Elx-Skill/实战指南/模型/关于我与域名修复 |
 | DEV（D1 六频道升级） | [`DEV-20261221-01-d1-portal-upgrade.md`](DEV-20261221-01-d1-portal-upgrade.md) | Approved | D1 六频道静态站点升级技术方案与波浪驱动根因方案 |
 | REQ（移除示范文章） | [`REQ-20260823-01-remove-demo-articles.md`](REQ-20260823-01-remove-demo-articles.md) | Done | 删除 3 篇初始示范文章，仅保留两篇 ELX 正式内容 |
@@ -58,6 +59,7 @@
 | PROG（2026-08-20） | [`PROG-20260820.md`](PROG-20260820.md) | Completed | 参考博客体验改造进度与验证证据 |
 | PROG（2026-08-23） | [`PROG-20260823.md`](PROG-20260823.md) | Completed | 移除初始示范文章的实施、发布与生产验收证据 |
 | PROG（2026-12-21） | [`PROG-20261221.md`](PROG-20261221.md) | Completed | D1 六频道静态站点升级、淡蓝动态波浪背景、生产上线与域名修复验收 |
+| PROG（2026-12-24） | [`PROG-20261224.md`](PROG-20261224.md) | Completed | 清理旧笔记、重写实战与 Skill 长文、浅色个性化封面与写作规范沉淀、GitHub 推送与 Netlify 生产上线 |
 | PROG（2026-11-21） | [`PROG-20261121.md`](PROG-20261121.md) | Published | 两篇书屋学习笔记已随 `main@97f50a8` 合并上线并通过线上 200 验证 |
 | BUG | [`BUG-20260724-01-windows-line-endings-break-format-check.md`](BUG-20260724-01-windows-line-endings-break-format-check.md) | Closed | Windows Git checkout 换行缺陷已通过 `.gitattributes` 修复并完成 `main` 根目录终验 |
 | BUG | [`BUG-20260725-01-netlify-stale-lab-route.md`](BUG-20260725-01-netlify-stale-lab-route.md) | Closed | Netlify Next 构建产物保留已删除的 `/lab` 路由，已通过静态导出修复 |
@@ -180,6 +182,7 @@ Phase 完成时，PROG 还必须追加 Phase 目标、DoD 逐项结果、验证�
 
 ## 变更记录
 
+- 2026-12-24：创建并实施 `REQ-20261224-01` 本地预览版：清理 2 篇旧学习笔记及对应图片，更新模型推荐与右侧主力工作流，将 6 款 Elx-Skill 卡片升级为定制 HTML+CSS 动态视觉展示，新增 6 篇 `content/skills/*.mdx` 长文并重写 2 篇实战指南，配套 13 张定制 SVG 流程图与 7 张仓库实机素材；`corepack pnpm check`（44 项测试 + 21 页静态导出）通过，仅本地预览，未推送或部署。
 - 2026-12-21：用户完成本地验收并授权上线；`REQ-20261221-01` 与两篇书屋学习笔记已快进合入并推送 `main@97f50a8`，触发 Netlify 生产部署 `6b281a837466e4b985832e5e`（`ready`）。线上 `sitemap.xml` 全部 17 个路由及 `/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 均实测 HTTP 200，正式关闭 `BUG-20260823-01` 并同步 `elx-level` 收尾状态。
 - 2026-12-21：完成 `REQ-20261221-01`（D1 六频道静态站点升级、淡蓝无缝动态 SVG 波浪背景、ELX 定制 SVG 徽标、SU-CRAFT 去敏专栏、Elx-Skill 二级小博客详情页、实战指南双视图切换、增强阅读器、关于我社交矩阵与小采访弹窗）并本地修复验证 `BUG-20260823-01`；初始化 ELX Level 1 并完成 `corepack pnpm check`、实机波浪逐帧验收与文档收尾，未推送或部署。
 - 2026-08-23：`REQ-20260823-01` 已发布到 GitHub `main@5c6c483`，Netlify 部署状态为 `ready`，真实生产域名仅保留两篇 ELX 内容；同时确认公开文档与 SEO 仍指向失效旧域名，登记 `BUG-20260823-01`，本次不扩大范围修复。

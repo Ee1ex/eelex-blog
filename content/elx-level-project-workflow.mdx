@@ -1,144 +1,119 @@
 ---
 slug: elx-level-project-workflow
 title: ELX Level：给 AI 编程项目选择刚好的流程强度
-excerpt: 一套面向个人开发者的四级项目工作流 Skill，用分级执行、项目记忆和安全 Gate，让 AI 既能持续推进，也知道什么时候必须停下来确认。
+excerpt: 面向个人开发者的四级项目工作流 Skill（v3.2），按责任模式分档，用双层项目记忆和统一 GitHub Gate 让 AI 既能连续推进，也知道何时必须停下确认。
 publishedAt: 2026-08-20
 category: 工具分享
 tags: [AI 编程, Codex, 项目工作流, 开源工具]
-cover: /content/elx-level-workflow-cover.png
-coverAlt: 开发者通过四个逐级增强的工作阶段管理 AI 编程项目
+cover: /content/elx-level-light.png
+coverAlt: 浅蓝瓷白通透风格的四层攀升玻璃建筑工作台，象征 ELX Level 按项目责任分级的四档开发流程
 ---
 
-当 AI 开始真正参与一个项目，难题往往不再是“它会不会写代码”，而是另外几件事：它该先做方案还是直接实现？哪些操作可以连续执行？换一个会话之后，怎样继续理解项目？遇到发布、权限和数据操作时，又该在什么地方停下来？
+当 AI 开始直接参与一个仓库的日常开发，真正拖慢进度的往往不是“它能不能写出代码”，而是三件反反复复出现的事：新开一个会话后上下文断了，AI 只能从零猜现状；流程强度没选好，要么轻到留不下记录，要么重到改一行字都要审批；到了 Push、PR、Merge 和发布环节，又缺少一道统一的核对关口。
 
-我为这些问题做了一个开源 Skill：**ELX Level**。
+**ELX Level**（当前版本 `v3.2`）就是为了解决这三件事而做的开源工作流 Skill。它把判断标准从“代码行数”换成了“项目责任”：先看你对这个项目承担什么责任，再决定流程该有多重、记忆该留多深、哪些动作可以自动推进、哪些动作必须由你亲自拍板。
 
-它是一套面向个人开发者的四级项目工作流。核心思路不是让所有项目都变得更重，而是先判断项目真正承担的责任，再选择刚好的流程强度：简单项目保持轻快，长期运营项目补齐治理，已有仓库尊重原有规则，复杂自动化则保留更明确的负责人确认。
+![ELX Level 浅色通透四级责任分级工作流视觉封面](/content/elx-level-light.png)
 
-![ELX Level 将 AI 编程项目组织为四个逐级增强的工作阶段](/content/elx-level-workflow-cover.png)
+仓库源码与完整规则以 GitHub 根目录为准：[Ee1ex/elx-level](https://github.com/Ee1ex/elx-level) · [四级模型权威说明 LEVEL.md](https://github.com/Ee1ex/elx-level/blob/main/LEVEL.md)。
 
-项目源码与下载地址：
+## 为什么 AI 编程需要按责任分级
 
-- [在 GitHub 查看和下载 ELX Level](https://github.com/Ee1ex/elx-level)
-- [下载 ELX Level v2.0](https://github.com/Ee1ex/elx-level/releases/tag/v2.0)
+### 流程太轻与太重的两难
 
-## 为什么要给 AI 编程分级
+如果给一个离线小脚本强行套上完整的立项文档、技术方案和阶段报告，流程本身很快就会比写代码还累。反过来，如果正在维护一个带账号、权限、云端数据和线上部署的产品，只靠一句“直接做完”让 AI 连续改下去，很容易漏掉备份、兼容检查、回滚预案和验收证据。
 
-同一套流程并不适合所有项目。
+### 按责任选档，而不是按功能多少
 
-做一个离线脚本，如果每一步都先写完整 PRD、技术方案和阶段报告，流程本身会比开发更重；但如果正在维护带账号、云端数据和生产部署的在线产品，只靠一句“直接做完”又很容易漏掉权限、备份、回滚和验证。
+ELX Level 不看功能列表有多长，而是看开发者正在承担哪一类责任：
 
-ELX Level 解决的是这种“流程强度不匹配”的问题。它不按代码行数或功能多少判断项目，而是看开发者正在承担什么责任。
+|    LEVEL    | 责任模式                 | 适合什么项目                                                     | 默认做法                                                           |
+| :---------: | ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **LEVEL 1** | 快速开发与完整项目记忆   | 离线工具、脚本、Skill、插件、Mod、原型、静态页面、版本化下载物   | 实现 → 运行 → 观察 → 调整；小改动只留轻量记录                      |
+| **LEVEL 2** | 完整 PVS 持续运营        | 自己负责账号、权限、云端数据、服务、部署、备份、回滚、监控或支持 | 按任务加载包内 PVS 职责；范围冻结与 DoD，普通 Phase 完成后自动继续 |
+| **LEVEL 3** | 已有、团队与开源项目改进 | 参与他人、团队、公司或开源仓库的修复、优化和功能开发             | 复用现有 Issue、PR、CHANGELOG、ADR；只补项目地图、回归与交接       |
+| **LEVEL 4** | 复杂自动化参考与路由     | 大型产品、多系统编排、复杂自动化和多人协作                       | 先做边界分析，负责人确认后再实施；外部专业 Skill 只路由不内嵌      |
 
-| LEVEL       | 责任模式                 | 适合的项目                                                     |
-| ----------- | ------------------------ | -------------------------------------------------------------- |
-| **LEVEL 1** | 快速开发与完整项目记忆   | 离线工具、脚本、Skill、插件、原型、静态页面和版本化下载物      |
-| **LEVEL 2** | 完整 PVS 持续运营        | 带账号、权限、云端数据、服务、部署、监控、备份或长期支持的产品 |
-| **LEVEL 3** | 已有、团队与开源项目改进 | 参与他人、团队、公司或开源仓库的修复、优化和功能开发           |
-| **LEVEL 4** | 复杂自动化参考与路由     | 大型产品、多系统编排、复杂自动化和多人协作                     |
+### 持续更新不等于持续运营
 
-这里有一个很重要的区别：**持续更新不等于持续运营**。
+判断等级时最容易混淆的是 LEVEL 1 和 LEVEL 2。一个静态博客、桌面插件或离线工具，即使后面还会持续发新版本，只要你不需要长期值守线上服务、账号权限和生产数据，通常依然属于 LEVEL 1。
 
-一个静态网站或离线工具，即使以后还会发布新版本，通常仍然属于 LEVEL 1。只有当你开始长期承担用户、权限、线上数据、服务可用性、监控、备份、回滚和支持责任时，项目才通常进入 LEVEL 2。
+v3.2 在 `LEVEL.md` 中固定了唯一权威的判断顺序：先看是否在参与他人或团队的贡献流程（LEVEL 3），再看是否涉及复杂多系统边界分析（LEVEL 4），再看是否承担自有线上持续运营责任（LEVEL 2），以上都不是则默认进入 LEVEL 1。
 
-![ELX Level 选择路径：根据已有仓库、线上运营责任和复杂自动化逐步判断](/content/elx-level-decision-flow.svg)
+![ELX Level v3.2 权威责任判断路径：按已有仓库、复杂编排、线上持续运营与静态交付依次定档](/content/elx-level-decision-flow.svg)
 
-## 它不只是四个标签
+## 它怎么管住执行、记忆和安全边界
 
-分级只是入口。ELX Level 真正想建立的是一套 AI 可以长期接管、但不会越过安全边界的工作方式。
+### 三种执行策略：让普通开发不断流
 
-### 1. 普通工作连续推进
+在 LEVEL 1–3 中，面向开发者只展示三种执行策略，避免每完成一个小步骤就弹窗打断：
 
-LEVEL 1–3 面向用户只展示三种执行策略：
+- `AUTO`：在已确认的范围内连续完成实现、测试、记录和本地提交。
+- `CONFIRM`：缺少负责人决策，或即将触及高影响操作时暂停等待拍板。
+- `MANUAL_ONLY`：AI 只准备事实证据、方案和可执行命令，不替用户直接运行。
 
-- `AUTO`：已确认范围内连续实现、测试和记录
-- `CONFIRM`：缺少负责人决定，或即将发生高影响操作
-- `MANUAL_ONLY`：AI 只准备证据、方案和命令，不替用户执行
+### 双层项目记忆：让新会话从事实接管
 
-这意味着普通进度、测试通过和功能完成不会不断打断开发；真正涉及方向、权限、公开交付或不可逆影响时，流程才会停下来。
+很多人把“项目记忆”理解成堆砌文档数量，但真正有用的记忆只需要回答两个问题：
 
-### 2. 给项目留下可接管的记忆
+1. **稳定认知层（项目现在是什么）**：记录目标、范围、目录结构、核心模块、调用链、数据、依赖、构建、测试和交付边界。
+2. **演进记录层（为什么变成这样）**：记录 Requirements、Decisions、Progress、Bug、CHANGELOG、Release Record 以及真实跑出来的验证证据。
 
-ELX Level 把项目记忆分成两层。
+![ELX Level 双层项目记忆架构：稳定认知层与演进记录层互相印证，支持跨会话接管](/content/elx-level-memory-arch.svg)
 
-第一层记录“项目现在是什么”，包括目标、范围、架构、模块、调用关系、数据、依赖、构建、测试和交付方式。第二层记录“项目为什么变成这样”，包括需求、决定、进度、Bug、变更记录、版本记录和验证证据。
+在实际协作里，同会话续做只读增量，新会话检查规则、状态和原任务，换一次会话不会机械增加冗余的 REQ 或 PROG。如果同一个问题连续三次实质修复都没解决，或者出现连锁回归，流程会要求先保留断点并重新诊断。LEVEL 2 的完整治理规则与模板已内嵌在包内的 `core/project-vibe-spec/PVS.md` 中，不需要另装第二个 PVS Skill。
 
-这样做的价值不是多写文档，而是让下一次会话或另一个 Agent 能从事实继续，而不是重新猜测项目。
+### 高风险 Gate 与统一的 GitHub 交付契约
 
-### 3. 把高风险动作留给人确认
+以下动作无论处于哪个 LEVEL 都必须经过人工确认：批量删除、生产数据变更、密钥、支付、账号权限、不可逆迁移、安全降级、生产部署、公开发布、对外发送、Merge 和 Release。Force Push 与改写公共历史则被永久禁止。
 
-批量删除、生产数据、密钥、支付、账号权限、不可逆迁移、生产部署、公开发布、对外发送、Merge 和 Release 等动作，始终保留人工确认。
+公开交付采用同一套 GitHub Gate 契约：先只读核对远端状态，汇总分支、提交、改动范围、测试证据、PR/Merge 计划、回滚路径和未验证项，集中确认后再执行。执行完不能只看界面上的“成功”提示，必须通过所选工具回读远端结果才算完成。
 
-GitHub 交付也遵循相同边界：先只读核对远端状态和验证证据，再集中确认远程操作，执行后重新读取 GitHub 结果。界面上的“成功”提示不直接等于交付完成。
+### v3.0+ 按需协同 oil 开发技能
 
-## 如何选择适合自己的 LEVEL
+从 3.0 起，ELX Level 明确了与 `oil` 开发技能的分工：改按钮文案这类小改动由 Level 直接修改并验证；只有遇到原因不明的故障、存储格式变更，或者写完代码需要独立审查时，才按当前任务按需路由到对应的 `oil` 技能，项目 LEVEL 依然负责管住兼容性与交付边界。
 
-可以按下面的顺序判断：
+![ELX Level 执行策略、安全 Gate 与 oil 技能按需协同示意](/content/elx-level-usage-flow.svg)
 
-1. 如果你正在参与一个已有、团队或开源仓库，优先选择 **LEVEL 3**。
-2. 如果项目需要上线，并且你要长期负责用户、数据和服务，选择 **LEVEL 2**。
-3. 如果它是离线、静态或可重新打包下载的交付物，默认选择 **LEVEL 1**。
-4. 如果项目涉及大型产品、多系统编排或复杂自动化，再考虑 **LEVEL 4**。
+## 3 分钟装进你的项目
 
-LEVEL 表示责任模式，不是能力高低，也不是项目越大数字就一定越高。第一次选择 LEVEL，以及项目责任发生变化时，都应由项目负责人确认。
+### 安装与 Dry Run 检查
 
-## 3 分钟开始使用
-
-ELX Level 支持 Codex、Claude Code 和 Cursor。下面以 Windows、Codex、项目级安装和 LEVEL 1 为例。
-
-先克隆项目：
+ELX Level 支持 Codex、Claude Code 和 Cursor，运行验证只依赖 Python 3.10+ 标准库。下面以 Windows、Codex、项目级安装和 LEVEL 1 为例，建议每次安装前先跑一次 `-DryRun` 确认影响范围：
 
 ```powershell
+# 1. 克隆仓库
 git clone https://github.com/Ee1ex/elx-level.git
 Set-Location elx-level
-```
 
-设置目标项目路径，并先运行 Dry Run 查看将要发生的变化：
-
-```powershell
+# 2. 先 Dry Run 审查，再正式安装到目标项目
 $ProjectPath = 'D:\path\to\your-project'
 ./scripts/install.ps1 -Platform codex -Scope project -ProjectPath $ProjectPath -DryRun
-```
-
-确认输出无误后执行安装：
-
-```powershell
 ./scripts/install.ps1 -Platform codex -Scope project -ProjectPath $ProjectPath
-```
 
-然后初始化项目，并查看当前状态：
-
-```powershell
+# 3. 初始化 LEVEL 1，并查看当前状态
 python "$ProjectPath\.codex\skills\elx-level\scripts\workflow.py" init --project $ProjectPath --level 1
 python "$ProjectPath\.codex\skills\elx-level\scripts\workflow.py" status --project $ProjectPath
 ```
 
-初始化后，项目中会生成 `.elx-level/state.json` 和 `docs/elx-level/STATUS.md`，用于保存当前等级、状态和可读进度。
+初始化会在项目里生成 `.elx-level/state.json`（机器可读状态）和 `docs/elx-level/STATUS.md`（人类可读进度）。macOS 或 Linux 可使用对应的 `./scripts/install.sh --platform claude-code --scope user --dry-run` 进行用户级或项目级安装。
 
-![ELX Level 从判断责任、Dry Run、安装初始化到持续执行和 GitHub 交付的使用流程](/content/elx-level-usage-flow.svg)
+### 从旧版本迁移与本地校验
 
-如果希望安装到 Codex 用户级 Skill 目录，可以使用：
+如果仓库里已经用过早期的 `.project-workflow` 目录，内置 `migrate` 命令会将其完整复制到 `.elx-level` 并保留原目录不变，同时先生成 `state.backup.json` 备份；旧 `0.4.0` 的 LEVEL 1–4 保持原编号，更早版本则按协议映射迁移。
 
-```powershell
-./scripts/install.ps1 -Platform codex -Scope user -DryRun
-./scripts/install.ps1 -Platform codex -Scope user
-```
-
-macOS 或 Linux 可使用对应的 `install.sh`：
+安装或升级后，可以运行包内自带的三条标准库校验命令确认环境状态：
 
 ```sh
-./scripts/install.sh --platform claude-code --scope user --dry-run
-./scripts/install.sh --platform claude-code --scope user
+python -m unittest discover -s tests -v
+python scripts/workflow.py doctor --package-root .
+python scripts/workflow.py validate-package --package-root .
 ```
 
-建议始终先执行 Dry Run，再进行真实安装。四个等级的完整规则，以项目根目录中的 [`LEVEL.md`](https://github.com/Ee1ex/elx-level/blob/main/LEVEL.md) 为准。
+## 适用边界与几点提醒
 
-## 一个更自然的 AI 协作节奏
+- **先定责任再动工**：第一次选定 LEVEL，以及项目责任发生变化时，都应由项目负责人明确确认。
+- **等级不替代任务粒度**：即便是 LEVEL 2 的持续运营项目，改一行界面文案也不会要求重走立项或重写数据库方案，只读取和更新受影响的部分。
+- **不夸大未测量的指标**：双层记忆与按需加载的目的是减少重复读仓和返工，但仓库本身不宣称具体的 token 节省百分比。
 
-我希望 ELX Level 带来的不是更多仪式，而是一种更自然的协作节奏：开始前把责任说清楚，开发中让普通工作连续推进，关键决定由人负责，完成后留下足够的事实和验证证据。
-
-对于小项目，它应该足够轻；对于需要长期负责的产品，它也应该知道哪些东西不能省。流程的价值不在于文件数量，而在于下一步更明确、风险更可控、项目更容易继续。
-
-ELX Level 目前以 MIT License 开源，当前正式版本为 v2.0。如果你也在使用 AI 开发个人项目，可以从这里开始：
-
-**[查看源码、安装说明并下载 ELX Level](https://github.com/Ee1ex/elx-level)**
+如果你想给自己的 AI 编程项目建立一套轻重有度、换会话也能接上的协作习惯，可以从 [Ee1ex/elx-level](https://github.com/Ee1ex/elx-level) 的 LEVEL 1 试起。

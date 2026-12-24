@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">SkillPick 个人博客选型示例对照</title>
+  <desc id="desc">展示一个带动画和文章后台的个人博客项目，如何从个人飞书收藏和网络来源组合成三项互补技能。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">实测选型示例：做一个带动画和后台的个人博客</text>
+  <text x="56" y="98" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">摘自已验证的博客选型案例；实际推荐随项目需求与最新来源动态变化，并非固定必装清单</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="336" height="226" rx="20" fill="#ffffff" stroke="#c8dcf0" stroke-width="1.5"/>
+    <rect x="80" y="162" width="112" height="28" rx="14" fill="#e6f2fa"/>
+    <text x="136" y="181" text-anchor="middle" fill="#1d6fa3" font-size="13" font-weight="700">来源 · 个人收藏</text>
+    <text x="80" y="224" fill="#17212b" font-size="21" font-weight="700">主页视觉与排版</text>
+    <rect x="80" y="246" width="288" height="42" rx="10" fill="#f4f8fc"/>
+    <text x="96" y="272" fill="#1d6fa3" font-size="16" font-family="monospace" font-weight="700">frontend-design</text>
+    <text x="80" y="324" fill="#5e6d7e" font-size="15">负责版式结构与页面视觉呈现</text>
+
+    <rect x="432" y="138" width="336" height="226" rx="20" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <rect x="456" y="162" width="112" height="28" rx="14" fill="#e2f7f2"/>
+    <text x="512" y="181" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700">来源 · 网络补漏</text>
+    <text x="456" y="224" fill="#17212b" font-size="21" font-weight="700">开屏与滚动动效</text>
+    <rect x="456" y="246" width="288" height="42" rx="10" fill="#f0fbf8"/>
+    <text x="468" y="272" fill="#0f766e" font-size="14" font-family="monospace" font-weight="700">gsap-framer-scroll-animation</text>
+    <text x="456" y="324" fill="#5e6d7e" font-size="15">补足个人收藏未覆盖的动效能力</text>
+
+    <rect x="808" y="138" width="336" height="226" rx="20" fill="#ffffff" stroke="#c8dcf0" stroke-width="1.5"/>
+    <rect x="832" y="162" width="112" height="28" rx="14" fill="#e6f2fa"/>
+    <text x="888" y="181" text-anchor="middle" fill="#1d6fa3" font-size="13" font-weight="700">来源 · 个人收藏</text>
+    <text x="832" y="224" fill="#17212b" font-size="21" font-weight="700">仓库介绍与展示</text>
+    <rect x="832" y="246" width="288" height="42" rx="10" fill="#f4f8fc"/>
+    <text x="848" y="272" fill="#1d6fa3" font-size="15" font-family="monospace" font-weight="700">beautify-github-readme</text>
+    <text x="832" y="324" fill="#5e6d7e" font-size="15">项目收尾阶段再启用，避免前期干扰</text>
+  </g>
+</svg>

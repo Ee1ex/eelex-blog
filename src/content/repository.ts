@@ -51,9 +51,15 @@ function countReadableWords(source: string) {
   return plainText.match(/[\p{Script=Han}]|[A-Za-z0-9]+/gu)?.length ?? 0;
 }
 
+function stripFencedCodeBlocks(source: string) {
+  return source.replace(/```[\s\S]*?```/g, "");
+}
+
 function getTableOfContents(source: string): readonly TableOfContentsItem[] {
   const slugger = new GithubSlugger();
-  const headings = source.matchAll(/^(##|###)\s+(.+?)\s*#*\s*$/gm);
+  const headings = stripFencedCodeBlocks(source).matchAll(
+    /^(##|###)\s+(.+?)\s*#*\s*$/gm,
+  );
 
   return Array.from(headings, ([, marker, rawText]) => {
     const text = rawText.trim();
@@ -67,15 +73,17 @@ function getTableOfContents(source: string): readonly TableOfContentsItem[] {
 }
 
 function validateBody(source: string, filePath: string) {
-  if (/^#\s+/m.test(source)) {
+  const proseOnly = stripFencedCodeBlocks(source);
+
+  if (/^#\s+/m.test(proseOnly)) {
     throw new ContentValidationError(filePath, "正文不能包含 h1");
   }
 
-  if (/^(?:import|export)\s/m.test(source)) {
+  if (/^(?:import|export)\s/m.test(proseOnly)) {
     throw new ContentValidationError(filePath, "正文不能包含 MDX 模块语法");
   }
 
-  validateContentImages(source, filePath);
+  validateContentImages(proseOnly, filePath);
 }
 
 function validateContentImages(source: string, filePath: string) {

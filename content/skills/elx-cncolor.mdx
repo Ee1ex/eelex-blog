@@ -1,0 +1,58 @@
+## 为什么需要结构化传统色库
+
+### 解决“色名好听但色值不准”的常见问题
+
+在做中国风海报、东方审美 UI 或国风品牌配色时，直接让模型凭记忆输出“胭脂”“竹青”“月白”，色值往往漂移且缺少画面分工。**elx-cncolor** 把从色卡图逐行抽取的 111 种传统色整理成可校验的数据文件，再按色系与画面角色提供配色参考。
+
+![elx-cncolor 111 种传统色的 11 色系分布与真实 HEX 代表色板](/content/cncolor-palette-spectrum.svg)
+
+### 11 个色系与结构化字段
+
+色库覆盖绿（25）、红（19）、蓝（14）、青（14）、黄（9）、白（8）、紫（7）、橙（6）、棕（4）、灰（3）、黑（2）共 111 色。每条记录保存于 `references/palette.json`，包含中文色名、大写 `#RRGGBB`、固定 `R, G, B` 三元组、按色相推导的 `category`、离线静态拼音 `pinyin`、来源图片行号以及别名列表。
+
+![传统色卡实拍参考与色块展示](/content/cncolor-swatches.png)
+
+## 四步工作链路
+
+![elx-cncolor 从色卡识别、一致性校验、双格式沉淀到五角色配色输出的四步链路](/content/cncolor-workflow.svg)
+
+### 逐行识别与程序化校验
+
+输入色卡图片时，Skill 把每一行作为独立条目识别中文名、HEX 与 RGB，并由 `scripts/validate_palette.py` 校验 HEX 与 RGB 换算是否一致。发现图片低清、文字歧义或数值冲突时，条目会被标上 `needs_review: true` 等待人工复核，不静默猜测。
+
+### 五种画面角色组织配色
+
+触发国风配色需求时，Agent 先通过 `category` 锁定色系候选，再按五种明确角色给出搭配：
+
+| 角色   | 承担的视觉作用                 |
+| ------ | ------------------------------ |
+| 主色   | 画面或界面的核心视觉基调       |
+| 辅色   | 补充氛围和空间层次             |
+| 强调色 | 按钮、印章、节庆元素或视觉焦点 |
+| 背景色 | 纸张感、留白或底面承托         |
+| 文字色 | 保证对比度与清晰度的深色       |
+
+## 安装与日常维护
+
+### 安装到 Agent 与维护命令
+
+克隆仓库放入 Agent 的 `skills` 目录后，运行 `make all` 即可完成校验、Markdown 重新渲染与全部单元测试：
+
+```bash
+git clone https://github.com/Ee1ex/elx-cncolor.git
+cd elx-cncolor
+make all
+```
+
+如果本地没有 `make`，可以直接运行内置 Python 脚本：
+
+```bash
+python scripts/validate_palette.py references/palette.json
+python scripts/render_palette.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+### 使用边界说明
+
+- `category` 由 HEX 色相自动推导，用于色系筛选，不代表传统文献的色彩考据分类。
+- 当前 111 色源自已提供的色卡图片，不等同于完整的中国传统色历史全集；原始色卡图片版权归原权利人所有。

@@ -82,6 +82,9 @@ export default function SkillsPage() {
                         <span className="rounded-md border border-border bg-surface-alt px-2 py-0.5 text-[11.5px] text-graphite">
                           {skill.badge}
                         </span>
+                        <span className="eelex-num text-[11px] text-muted">
+                          {skill.version}
+                        </span>
                       </div>
                       <p className="mt-2 text-[13.5px] leading-relaxed text-graphite">
                         {skill.tagline}

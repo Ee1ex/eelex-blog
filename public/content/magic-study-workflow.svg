@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">魔法书屋 Magic Study 三步工作闭环</title>
+  <desc id="desc">展示从放进资料与可选补充调研，到按书架整理并保留出处，再到带着真实问题检索库内与网外双源推荐的闭环流程。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="540" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="31" font-weight="700">魔法书屋如何运转：从随手收藏到带着问题查回来</text>
+  <text x="56" y="100" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="18">简称 elx-ms（v1.0.2）：所有写入默认先预览确认，只要求调研时不写知识库</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="140" width="332" height="270" rx="22" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <rect x="80" y="164" width="96" height="28" rx="14" fill="#e6f2fa"/>
+    <text x="128" y="183" text-anchor="middle" fill="#1d6fa3" font-size="14" font-weight="700">1. 放进来</text>
+    <text x="80" y="224" fill="#17212b" font-size="22" font-weight="700">收集资料与原话</text>
+    <text x="80" y="262" fill="#475569" font-size="16">• 网页文章、视频链接、文档</text>
+    <text x="80" y="294" fill="#475569" font-size="16">• 个人清单、品牌推荐与备注</text>
+    <rect x="80" y="324" width="284" height="64" rx="12" fill="#f0f8ff" stroke="#cbe3f6"/>
+    <text x="96" y="350" fill="#1d6fa3" font-size="14" font-weight="700">v1.0.1 补充调研（可选）</text>
+    <text x="96" y="374" fill="#475569" font-size="13">顺手查同规格价格/口碑，保原备注</text>
+
+    <rect x="434" y="140" width="332" height="270" rx="22" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <rect x="458" y="164" width="96" height="28" rx="14" fill="#e2f7f2"/>
+    <text x="506" y="183" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">2. 整理好</text>
+    <text x="458" y="224" fill="#17212b" font-size="22" font-weight="700">分书架、留出处、不重复</text>
+    <text x="458" y="262" fill="#475569" font-size="16">• 先查已有分类，优先复用不乱建</text>
+    <text x="458" y="294" fill="#475569" font-size="16">• 跨主题只存一份主笔记并建引用</text>
+    <rect x="458" y="324" width="284" height="64" rx="12" fill="#f0fbf8" stroke="#bdeae0"/>
+    <text x="474" y="350" fill="#0f766e" font-size="14" font-weight="700">先看入库预览再保存</text>
+    <text x="474" y="374" fill="#475569" font-size="13">可换书架、改标签，写入后回读核验</text>
+
+    <rect x="812" y="140" width="332" height="270" rx="22" fill="#17212b"/>
+    <rect x="836" y="164" width="96" height="28" rx="14" fill="#223b57"/>
+    <text x="884" y="183" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">3. 随时问</text>
+    <text x="836" y="224" fill="#ffffff" font-size="22" font-weight="700">读内容、讲理由、给双源</text>
+    <text x="836" y="262" fill="#cbd5e1" font-size="16">• 带着项目问题直接检索旧笔记</text>
+    <text x="836" y="294" fill="#cbd5e1" font-size="16">• 讲清为什么能用，并附原文链接</text>
+    <rect x="836" y="324" width="284" height="64" rx="12" fill="#213142"/>
+    <text x="852" y="350" fill="#7dd3fc" font-size="14" font-weight="700">双源推荐 + 交互图谱</text>
+    <text x="852" y="374" fill="#cbd5e1" font-size="13">库内已有 vs 网外新候选，分开呈现</text>
+  </g>
+
+  <path d="M388 275h36" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M766 275h36" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="56" y="440" width="1088" height="62" rx="16" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+  <text x="600" y="477" text-anchor="middle" fill="#334155" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="16" font-weight="600">后续有了新踩坑或实测经验，随时像“贴纸条”一样补回旧笔记，已整理内容不会反复重复入库</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">ELX EzVideoEdit 六阶段本地剪辑与 MCP 协同流水线</title>
+  <desc id="desc">展示原片经过本地三路识别对齐、文字校对、停顿剪切、工程保存与导出、文案与三比例封面制作到单目录交付的六阶段链路。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="540" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">ELX EzVideoEdit：原片到单目录交付的六个阶段</text>
+  <text x="56" y="98" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">13 个制作接口已通过 PR #8 合入 2ByteASR 官方 Windows 0.9.1；默认纯本地交付，不自动上传</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="336" height="162" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="80" y="172" fill="#1d6fa3" font-size="14" font-weight="700">01 识别与字级对齐（本机）</text>
+    <text x="80" y="204" fill="#17212b" font-size="19" font-weight="700">MOSS + FireRed + Qwen3</text>
+    <text x="80" y="238" fill="#5e6d7e" font-size="15">主转写 + 字级时间轴 + 独立复核</text>
+    <text x="80" y="266" fill="#5e6d7e" font-size="15">实测样片：229.7s → 99 条字幕</text>
+
+    <rect x="432" y="138" width="336" height="162" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="456" y="172" fill="#1d6fa3" font-size="14" font-weight="700">02 文字校对与断句</text>
+    <text x="456" y="204" fill="#17212b" font-size="19" font-weight="700">调用用户配置的文字服务</text>
+    <text x="456" y="238" fill="#5e6d7e" font-size="15">智能断句与错字校对，保留复核提醒</text>
+    <text x="456" y="266" fill="#5e6d7e" font-size="15">字幕删字与音视频剪切分别记录</text>
+
+    <rect x="808" y="138" width="336" height="162" rx="20" fill="#ffffff" stroke="#f4c7c7" stroke-width="1.5"/>
+    <text x="832" y="172" fill="#be123c" font-size="14" font-weight="700">03 停顿检测与原生剪切</text>
+    <text x="832" y="204" fill="#17212b" font-size="19" font-weight="700">保护复核区，清理明显停顿</text>
+    <text x="832" y="238" fill="#5e6d7e" font-size="15">调用原生时间线执行，无候选如实报告</text>
+    <text x="832" y="266" fill="#5e6d7e" font-size="15">实测样片：采用 4 处剪切 → 222.1s</text>
+
+    <rect x="56" y="340" width="336" height="162" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="80" y="374" fill="#0f766e" font-size="14" font-weight="700">04 保存工程与导出成片</text>
+    <text x="80" y="406" fill="#17212b" font-size="19" font-weight="700">导出带字幕 MP4 与 SRT</text>
+    <text x="80" y="440" fill="#5e6d7e" font-size="15">同步保存 .2byteproj 可编辑工程</text>
+    <text x="80" y="468" fill="#5e6d7e" font-size="15">核对快照，超时先查原任务不重复跑</text>
+
+    <rect x="432" y="340" width="336" height="162" rx="20" fill="#ffffff" stroke="#f5deb3" stroke-width="1.5"/>
+    <text x="456" y="374" fill="#b45309" font-size="14" font-weight="700">05 文案与三比例封面</text>
+    <text x="456" y="406" fill="#17212b" font-size="19" font-weight="700">基于真实转录生成发布包</text>
+    <text x="456" y="440" fill="#5e6d7e" font-size="15">5 个标题 / 3 条简介 / 平台 tags</text>
+    <text x="456" y="468" fill="#5e6d7e" font-size="15">16:9、4:3、3:4 封面（需宿主支持生图）</text>
+
+    <rect x="808" y="340" width="336" height="162" rx="20" fill="#17212b"/>
+    <text x="832" y="374" fill="#7dd3fc" font-size="14" font-weight="700">06 单视频文件夹交付</text>
+    <text x="832" y="406" fill="#ffffff" font-size="19" font-weight="700">原片归位 + 完整校验回执</text>
+    <text x="832" y="440" fill="#cbd5e1" font-size="15">归位前后核对文件摘要并修工程引用</text>
+    <text x="832" y="468" fill="#cbd5e1" font-size="15">可选 MultiPost 手动上传，不自动发</text>
+  </g>
+
+  <path d="M392 219h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M768 219h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M976 300v20H224v8" fill="none" stroke="#1d6fa3" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <path d="M392 421h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M768 421h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+</svg>

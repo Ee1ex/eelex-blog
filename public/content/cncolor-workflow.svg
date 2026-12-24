@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">elx-cncolor 色卡识别、校验与五角色配色流程</title>
+  <desc id="desc">展示色卡图逐行抽取、HEX与RGB一致性校验、沉淀为结构化色库，并按主色、辅色、强调色、背景色与文字色输出方案。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1e1b16" flood-opacity=".07"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#789262"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="480" rx="28" fill="#f7f4ee"/>
+  <text x="56" y="64" fill="#1f2429" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">从色卡图到可落地国风配色的四步链路</text>
+  <text x="56" y="98" fill="#635d54" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">程序化校验守住数据准确性，低清或冲突条目显式标记 needs_review，绝不静默乱改</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="248" height="278" rx="20" fill="#ffffff" stroke="#e5dfd3" stroke-width="1.5"/>
+    <rect x="78" y="160" width="76" height="26" rx="13" fill="#f6e3e5"/>
+    <text x="116" y="178" text-anchor="middle" fill="#9D2932" font-size="13" font-weight="700">STEP 01</text>
+    <text x="78" y="218" fill="#1f2429" font-size="20" font-weight="700">逐行识别色卡图</text>
+    <text x="78" y="254" fill="#5e5a52" font-size="15">把每行当作独立记录</text>
+    <text x="78" y="282" fill="#5e5a52" font-size="15">保留原始中文色名</text>
+    <text x="78" y="310" fill="#5e5a52" font-size="15">同步记录 HEX / RGB</text>
+    <text x="78" y="338" fill="#5e5a52" font-size="15">与来源图片名和行号</text>
+
+    <rect x="338" y="138" width="248" height="278" rx="20" fill="#ffffff" stroke="#e5dfd3" stroke-width="1.5"/>
+    <rect x="360" y="160" width="76" height="26" rx="13" fill="#e7efe1"/>
+    <text x="398" y="178" text-anchor="middle" fill="#536c3f" font-size="13" font-weight="700">STEP 02</text>
+    <text x="360" y="218" fill="#1f2429" font-size="20" font-weight="700">程序化一致性校验</text>
+    <text x="360" y="254" fill="#5e5a52" font-size="15">自动核对 HEX ↔ RGB</text>
+    <text x="360" y="282" fill="#5e5a52" font-size="15">按色相推导 category</text>
+    <text x="360" y="310" fill="#5e5a52" font-size="15">重名异色告警不静默改</text>
+    <rect x="360" y="340" width="204" height="44" rx="10" fill="#fef3c7"/>
+    <text x="374" y="367" fill="#92400e" font-size="14" font-weight="700">异常标 needs_review</text>
+
+    <rect x="620" y="138" width="248" height="278" rx="20" fill="#ffffff" stroke="#e5dfd3" stroke-width="1.5"/>
+    <rect x="642" y="160" width="76" height="26" rx="13" fill="#e1eff6"/>
+    <text x="680" y="178" text-anchor="middle" fill="#177CB0" font-size="13" font-weight="700">STEP 03</text>
+    <text x="642" y="218" fill="#1f2429" font-size="20" font-weight="700">沉淀双格式色库</text>
+    <text x="642" y="254" fill="#5e5a52" font-size="15">palette.json 机器检索</text>
+    <text x="642" y="282" fill="#5e5a52" font-size="15">palette.md 人工浏览</text>
+    <text x="642" y="310" fill="#5e5a52" font-size="15">含拼音与 aliases 别名</text>
+    <rect x="642" y="340" width="204" height="44" rx="10" fill="#edf4f8"/>
+    <text x="656" y="367" fill="#177CB0" font-size="14" font-family="monospace" font-weight="700">make all 一键验证</text>
+
+    <rect x="902" y="138" width="242" height="278" rx="20" fill="#1f2429"/>
+    <rect x="924" y="160" width="76" height="26" rx="13" fill="#3a4533"/>
+    <text x="962" y="178" text-anchor="middle" fill="#c7e2b3" font-size="13" font-weight="700">STEP 04</text>
+    <text x="924" y="218" fill="#ffffff" font-size="20" font-weight="700">按五角色出方案</text>
+    <text x="924" y="254" fill="#e2e8f0" font-size="15">• 主色：核心视觉基调</text>
+    <text x="924" y="284" fill="#e2e8f0" font-size="15">• 辅色：氛围与层次</text>
+    <text x="924" y="314" fill="#e2e8f0" font-size="15">• 强调色：印章与焦点</text>
+    <text x="924" y="344" fill="#e2e8f0" font-size="15">• 背景色：纸感与留白</text>
+    <text x="924" y="374" fill="#e2e8f0" font-size="15">• 文字色：深色高对比</text>
+  </g>
+
+  <path d="M304 276h24" stroke="#789262" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M586 276h24" stroke="#789262" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M868 276h24" stroke="#789262" stroke-width="3" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">ELX EzVideoEdit 单视频交付目录与三比例封面示意</title>
+  <desc id="desc">展示一个交付目录内包含带字幕成片、归位原片、SRT 字幕、发布文案、三比例封面、交付说明与可二次编辑的 2byteproj 工程。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="490" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">你会拿到什么：一目录齐活，且随时能回原生客户端再改</text>
+  <text x="56" y="98" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">原片移动归位前后核对摘要并修正工程路径；旧副本与历史交付不会被自动删除</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="136" width="540" height="306" rx="20" fill="#17212b"/>
+    <text x="84" y="176" fill="#7dd3fc" font-size="16" font-family="monospace" font-weight="700">demo_交付/</text>
+    <text x="84" y="210" fill="#ffffff" font-size="15" font-family="monospace">├─ 成片_带字幕.mp4        <tspan fill="#94a3b8">压制完成可直接发布</tspan></text>
+    <text x="84" y="240" fill="#ffffff" font-size="15" font-family="monospace">├─ demo.mp4               <tspan fill="#94a3b8">原始素材核验后归位</tspan></text>
+    <text x="84" y="270" fill="#ffffff" font-size="15" font-family="monospace">├─ 字幕.srt               <tspan fill="#94a3b8">可导入其他剪辑软件</tspan></text>
+    <text x="84" y="300" fill="#ffffff" font-size="15" font-family="monospace">├─ 发布文案.txt           <tspan fill="#94a3b8">5 标题 / 3 简介 / tags</tspan></text>
+    <text x="84" y="330" fill="#ffffff" font-size="15" font-family="monospace">├─ 封面_16比9 / 4比3 / 3比4.png</text>
+    <text x="84" y="360" fill="#ffffff" font-size="15" font-family="monospace">├─ 交付说明.txt           <tspan fill="#94a3b8">剪切结果与复核提醒</tspan></text>
+    <text x="84" y="390" fill="#a7f3d0" font-size="15" font-family="monospace">└─ 工程/视频工程.2byteproj <tspan fill="#94a3b8">+ 必要素材</tspan></text>
+
+    <rect x="628" y="136" width="516" height="306" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="656" y="176" fill="#17212b" font-size="20" font-weight="700">三比例封面一次配齐（适配多平台）</text>
+
+    <rect x="656" y="202" width="192" height="108" rx="12" fill="#e6f2fa" stroke="#2387b8" stroke-width="1.8"/>
+    <text x="752" y="252" text-anchor="middle" fill="#1d6fa3" font-size="22" font-family="monospace" font-weight="700">16 : 9</text>
+    <text x="752" y="282" text-anchor="middle" fill="#475569" font-size="14">B 站 / YouTube 横屏</text>
+
+    <rect x="868" y="202" width="136" height="108" rx="12" fill="#e2f7f2" stroke="#0d9488" stroke-width="1.8"/>
+    <text x="936" y="252" text-anchor="middle" fill="#0f766e" font-size="22" font-family="monospace" font-weight="700">4 : 3</text>
+    <text x="936" y="282" text-anchor="middle" fill="#475569" font-size="14">信息流 / 兼容横卡</text>
+
+    <rect x="1024" y="202" width="94" height="126" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="1071" y="260" text-anchor="middle" fill="#b45309" font-size="20" font-family="monospace" font-weight="700">3 : 4</text>
+    <text x="1071" y="290" text-anchor="middle" fill="#475569" font-size="13">小红书</text>
+    <text x="1071" y="308" text-anchor="middle" fill="#475569" font-size="13">竖版封面</text>
+
+    <rect x="656" y="346" width="462" height="68" rx="12" fill="#f4f8fc"/>
+    <text x="676" y="374" fill="#17212b" font-size="15" font-weight="700">交付核验项</text>
+    <text x="676" y="398" fill="#5e6d7e" font-size="14">自动校验视频解码、SRT 时码、图片比例、工程依赖与文件摘要</text>
+  </g>
+</svg>

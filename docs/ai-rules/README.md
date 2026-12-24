@@ -2,6 +2,8 @@
 
 本文档承载 `AGENTS.md` 指向的详细工程规则。产品范围读取 `../PRD.md`，文档治理和自动收尾读取 `../README.md`。
 
+- 新文章、Skill 长文与封面视觉规范见：[`article-and-cover-standard.md`](article-and-cover-standard.md)（每次新增或重写内容前先读）。
+
 ## 任务开始
 
 1. 确认当前 Phase 和最新 PROG。

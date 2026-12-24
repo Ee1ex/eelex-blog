@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">魔法书屋定时整理小闹钟机制</title>
+  <desc id="desc">展示宿主定时触发后，魔法书屋只做草稿与巡检，无变化静默，有问题或新草稿再提醒并等待人工确认写入。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="30" font-weight="700">定时小闹钟：只出草稿和巡检，有事才打扰</text>
+  <text x="56" y="98" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="17">调用当前 Agent 宿主自带自动化能力，不擅自安装第三方调度器，也不自动改写正式笔记</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="246" height="224" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="80" y="176" fill="#1d6fa3" font-size="14" font-weight="700">STEP 1 · 到点唤醒</text>
+    <text x="80" y="212" fill="#17212b" font-size="20" font-weight="700">按确认好的时区执行</text>
+    <text x="80" y="248" fill="#5e6d7e" font-size="15">如每周一早 9:00（上海）</text>
+    <text x="80" y="278" fill="#5e6d7e" font-size="15">先确认时间、时区与库范围</text>
+    <text x="80" y="308" fill="#5e6d7e" font-size="15">未实际注册不谎称已开启</text>
+
+    <rect x="336" y="138" width="246" height="224" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="360" y="176" fill="#0f766e" font-size="14" font-weight="700">STEP 2 · 巡检与起草</text>
+    <text x="360" y="212" fill="#17212b" font-size="20" font-weight="700">只生成草稿与清单</text>
+    <text x="360" y="248" fill="#5e6d7e" font-size="15">检查新增待整理链接</text>
+    <text x="360" y="278" fill="#5e6d7e" font-size="15">排查重复、过期与矛盾项</text>
+    <text x="360" y="308" fill="#5e6d7e" font-size="15">不自动改写已有飞书正文</text>
+
+    <rect x="616" y="138" width="246" height="224" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="640" y="176" fill="#b45309" font-size="14" font-weight="700">STEP 3 · 降噪通知</text>
+    <text x="640" y="212" fill="#17212b" font-size="20" font-weight="700">无变化安静，有事提醒</text>
+    <text x="640" y="248" fill="#5e6d7e" font-size="15">没有新增或异常时保持安静</text>
+    <text x="640" y="278" fill="#5e6d7e" font-size="15">有新草稿或待处理异常时</text>
+    <text x="640" y="308" fill="#5e6d7e" font-size="15">再把预览清单交给你</text>
+
+    <rect x="896" y="138" width="248" height="224" rx="20" fill="#17212b"/>
+    <text x="920" y="176" fill="#7dd3fc" font-size="14" font-weight="700">STEP 4 · 人工拍板</text>
+    <text x="920" y="212" fill="#ffffff" font-size="20" font-weight="700">你确认后再正式落库</text>
+    <text x="920" y="248" fill="#cbd5e1" font-size="15">保留你亲手改过的内容</text>
+    <text x="920" y="278" fill="#cbd5e1" font-size="15">无界面能力时不乱换图标</text>
+    <text x="920" y="308" fill="#cbd5e1" font-size="15">写入后回读并返回链接</text>
+  </g>
+
+  <path d="M302 250h24" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M582 250h24" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M862 250h24" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">魔法书屋飞书三层书架结构</title>
+  <desc id="desc">展示魔法书屋 0.10.0+ 的飞书知识库书架结构：首页下方分为书屋管理、链接资料和个人记录三大入口。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="540" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="31" font-weight="700">飞书里的三层书架结构（0.10.0+）</text>
+  <text x="56" y="100" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="18">新建标题采用「具体内容概括丨末级分类」（概括约 8 字、保留品牌与对象），旧库升级不自动搬家</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="420" y="132" width="360" height="72" rx="18" fill="#17212b"/>
+    <text x="600" y="164" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">魔法书屋知识库 · 首页</text>
+    <text x="600" y="190" text-anchor="middle" fill="#a8bed1" font-size="14">知识库介绍 + 三步流程表 + 11 项功能提示词表</text>
+  </g>
+
+  <path d="M600 204v34M224 238h752M224 238v30M600 238v30M976 238v30" fill="none" stroke="#1d6fa3" stroke-width="2.5"/>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="268" width="336" height="224" rx="20" fill="#ffffff" stroke="#c8dcf0" stroke-width="1.5"/>
+    <rect x="80" y="292" width="110" height="28" rx="14" fill="#e6f2fa"/>
+    <text x="135" y="311" text-anchor="middle" fill="#1d6fa3" font-size="14" font-weight="700">书屋管理</text>
+    <text x="80" y="352" fill="#17212b" font-size="19" font-weight="700">状态、偏好与工作台</text>
+    <text x="80" y="388" fill="#475569" font-size="15">• 文档「书屋状态总览」</text>
+    <text x="80" y="418" fill="#475569" font-size="15">• 多维表格「书屋工作台」（5 视图）</text>
+    <text x="80" y="448" fill="#475569" font-size="15">• 整理偏好、待确认与待查证清单</text>
+
+    <rect x="432" y="268" width="336" height="224" rx="20" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <rect x="456" y="292" width="110" height="28" rx="14" fill="#e2f7f2"/>
+    <text x="511" y="311" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">链接资料</text>
+    <text x="456" y="352" fill="#17212b" font-size="19" font-weight="700">按实际主题分类</text>
+    <text x="456" y="388" fill="#475569" font-size="15">• AI 工具与效率、生活与出行等</text>
+    <text x="456" y="418" fill="#475569" font-size="15">• 例：OPPO耳机耳帽选购丨数码与音频</text>
+    <text x="456" y="448" fill="#475569" font-size="15">• 待整理：暂只存链接或待补全文</text>
+
+    <rect x="808" y="268" width="336" height="224" rx="20" fill="#ffffff" stroke="#f5deb3" stroke-width="1.5"/>
+    <rect x="832" y="292" width="110" height="28" rx="14" fill="#fef3c7"/>
+    <text x="887" y="311" text-anchor="middle" fill="#b45309" font-size="14" font-weight="700">个人记录</text>
+    <text x="832" y="352" fill="#17212b" font-size="19" font-weight="700">每类一篇动态表格文档</text>
+    <text x="832" y="388" fill="#475569" font-size="15">• 零食推荐：文档内按子类分表</text>
+    <text x="832" y="418" fill="#475569" font-size="15">• 餐厅与清单：名称、品牌、原话优先</text>
+    <text x="832" y="448" fill="#475569" font-size="15">• 积累后按需建议加列，不自动扩列</text>
+  </g>
+</svg>

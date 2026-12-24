@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">elx-cncolor 111 色系分布与代表传统色板</title>
+  <desc id="desc">展示 11 个色系共 111 种传统色的数量分布，以及 8 个代表性传统色的真实 HEX 色彩展示。</desc>
+  <rect width="1200" height="640" rx="28" fill="#f7f4ee"/>
+  <text x="56" y="66" fill="#1f2429" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="31" font-weight="700">111 种中国传统色：11 色系分布与代表色板</text>
+  <text x="56" y="102" fill="#635d54" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="18">全部色块均按色库内已校验的真实 HEX 渲染，拒绝近似色与凭记忆编造</text>
+
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="136" width="510" height="456" rx="22" fill="#ffffff" stroke="#e5dfd3" stroke-width="1.5"/>
+    <text x="84" y="176" fill="#1f2429" font-size="20" font-weight="700">11 个色系收录数量（共 111 色）</text>
+
+    <text x="84" y="218" fill="#3a3f45" font-size="15" font-weight="600">绿</text>
+    <rect x="130" y="202" width="350" height="20" rx="10" fill="#789262"/>
+    <text x="494" y="218" fill="#3a3f45" font-size="15" font-weight="700">25</text>
+
+    <text x="84" y="252" fill="#3a3f45" font-size="15" font-weight="600">红</text>
+    <rect x="130" y="236" width="266" height="20" rx="10" fill="#9D2932"/>
+    <text x="410" y="252" fill="#3a3f45" font-size="15" font-weight="700">19</text>
+
+    <text x="84" y="286" fill="#3a3f45" font-size="15" font-weight="600">蓝</text>
+    <rect x="130" y="270" width="196" height="20" rx="10" fill="#177CB0"/>
+    <text x="340" y="286" fill="#3a3f45" font-size="15" font-weight="700">14</text>
+
+    <text x="84" y="320" fill="#3a3f45" font-size="15" font-weight="600">青</text>
+    <rect x="130" y="304" width="196" height="20" rx="10" fill="#75878B"/>
+    <text x="340" y="320" fill="#3a3f45" font-size="15" font-weight="700">14</text>
+
+    <text x="84" y="354" fill="#3a3f45" font-size="15" font-weight="600">黄</text>
+    <rect x="130" y="338" width="126" height="20" rx="10" fill="#D9A84E"/>
+    <text x="270" y="354" fill="#3a3f45" font-size="15" font-weight="700">9</text>
+
+    <text x="84" y="388" fill="#3a3f45" font-size="15" font-weight="600">白</text>
+    <rect x="130" y="372" width="112" height="20" rx="10" fill="#E8E4D8" stroke="#cfc8b8"/>
+    <text x="256" y="388" fill="#3a3f45" font-size="15" font-weight="700">8</text>
+
+    <text x="84" y="422" fill="#3a3f45" font-size="15" font-weight="600">紫</text>
+    <rect x="130" y="406" width="98" height="20" rx="10" fill="#7F1CAD"/>
+    <text x="242" y="422" fill="#3a3f45" font-size="15" font-weight="700">7</text>
+
+    <text x="84" y="456" fill="#3a3f45" font-size="15" font-weight="600">橙</text>
+    <rect x="130" y="440" width="84" height="20" rx="10" fill="#D47441"/>
+    <text x="228" y="456" fill="#3a3f45" font-size="15" font-weight="700">6</text>
+
+    <text x="84" y="490" fill="#3a3f45" font-size="15" font-weight="600">棕</text>
+    <rect x="130" y="474" width="56" height="20" rx="10" fill="#8B5A3C"/>
+    <text x="200" y="490" fill="#3a3f45" font-size="15" font-weight="700">4</text>
+
+    <text x="84" y="524" fill="#3a3f45" font-size="15" font-weight="600">灰</text>
+    <rect x="130" y="508" width="42" height="20" rx="10" fill="#8C9196"/>
+    <text x="186" y="524" fill="#3a3f45" font-size="15" font-weight="700">3</text>
+
+    <text x="84" y="558" fill="#3a3f45" font-size="15" font-weight="600">黑</text>
+    <rect x="130" y="542" width="28" height="20" rx="10" fill="#22262A"/>
+    <text x="172" y="558" fill="#3a3f45" font-size="15" font-weight="700">2</text>
+  </g>
+
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="596" y="136" width="548" height="456" rx="22" fill="#ffffff" stroke="#e5dfd3" stroke-width="1.5"/>
+    <text x="624" y="176" fill="#1f2429" font-size="20" font-weight="700">部分代表色（真实 HEX 呈现）</text>
+
+    <rect x="624" y="198" width="236" height="82" rx="14" fill="#9D2932"/>
+    <text x="642" y="232" fill="#ffffff" font-size="20" font-weight="700">胭脂</text>
+    <text x="642" y="260" fill="#f7d7da" font-size="14" font-family="monospace">#9D2932 · 红系</text>
+
+    <rect x="880" y="198" width="236" height="82" rx="14" fill="#DB5A6B"/>
+    <text x="898" y="232" fill="#ffffff" font-size="20" font-weight="700">海棠红</text>
+    <text x="898" y="260" fill="#fde3e7" font-size="14" font-family="monospace">#DB5A6B · 红系</text>
+
+    <rect x="624" y="296" width="236" height="82" rx="14" fill="#789262"/>
+    <text x="642" y="330" fill="#ffffff" font-size="20" font-weight="700">竹青</text>
+    <text x="642" y="358" fill="#e5f0dc" font-size="14" font-family="monospace">#789262 · 绿系</text>
+
+    <rect x="880" y="296" width="236" height="82" rx="14" fill="#A3E2C5"/>
+    <text x="898" y="330" fill="#1f2933" font-size="20" font-weight="700">艾绿</text>
+    <text x="898" y="358" fill="#31493f" font-size="14" font-family="monospace">#A3E2C5 · 绿系</text>
+
+    <rect x="624" y="394" width="236" height="82" rx="14" fill="#177CB0"/>
+    <text x="642" y="428" fill="#ffffff" font-size="20" font-weight="700">靛青</text>
+    <text x="642" y="456" fill="#d7eef9" font-size="14" font-family="monospace">#177CB0 · 蓝系</text>
+
+    <rect x="880" y="394" width="236" height="82" rx="14" fill="#484163"/>
+    <text x="898" y="428" fill="#ffffff" font-size="20" font-weight="700">黛</text>
+    <text x="898" y="456" fill="#dcd9eb" font-size="14" font-family="monospace">#484163 · 蓝系</text>
+
+    <rect x="624" y="492" width="236" height="82" rx="14" fill="#D7ECF1" stroke="#bed9e0"/>
+    <text x="642" y="526" fill="#1d2b36" font-size="20" font-weight="700">月白</text>
+    <text x="642" y="554" fill="#425866" font-size="14" font-family="monospace">#D7ECF1 · 青系</text>
+
+    <rect x="880" y="492" width="236" height="82" rx="14" fill="#EFDEB0" stroke="#dcc894"/>
+    <text x="898" y="526" fill="#2b2416" font-size="20" font-weight="700">牙色</text>
+    <text x="898" y="554" fill="#5d4f32" font-size="14" font-family="monospace">#EFDEB0 · 橙/米黄</text>
+  </g>
+</svg>

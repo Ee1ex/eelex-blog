@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">ELX Level 双层项目记忆架构</title>
+  <desc id="desc">展示稳定认知层、演进记录层如何共同沉淀项目事实，并支持新会话与多 Agent 无缝接管。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="66" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="31" font-weight="700">双层项目记忆：让新会话从事实继续，而不是靠聊天猜</text>
+  <text x="56" y="102" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="18">核心文件：.elx-level/state.json（机器状态）+ docs/elx-level/STATUS.md（可读现状）</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="142" width="480" height="270" rx="22" fill="#ffffff" stroke="#c8dcf0" stroke-width="1.5"/>
+    <rect x="80" y="166" width="128" height="30" rx="15" fill="#e6f2fa"/>
+    <text x="144" y="186" text-anchor="middle" fill="#1d6fa3" font-size="14" font-weight="700">第一层 · 稳定认知</text>
+    <text x="224" y="188" fill="#17212b" font-size="22" font-weight="700">回答「项目现在是什么」</text>
+    <text x="80" y="232" fill="#475569" font-size="17">• 项目目标、适用范围与明确的非目标</text>
+    <text x="80" y="268" fill="#475569" font-size="17">• 目录地图、核心模块与关键调用链</text>
+    <text x="80" y="304" fill="#475569" font-size="17">• 数据结构、外部依赖、构建与测试命令</text>
+    <text x="80" y="340" fill="#475569" font-size="17">• 交付路径与上线边界（避免越权操作）</text>
+    <rect x="80" y="362" width="432" height="34" rx="10" fill="#f4f8fc"/>
+    <text x="96" y="384" fill="#1d6fa3" font-size="14" font-weight="600">更新策略：结构或边界变化时同步，改小文案不重走全流程</text>
+
+    <rect x="56" y="438" width="1088" height="80" rx="18" fill="#17212b"/>
+    <text x="88" y="472" fill="#ffffff" font-size="19" font-weight="700">跨会话接管机制 &amp; 异常熔断</text>
+    <text x="88" y="501" fill="#c5d4e2" font-size="15">同会话续做只读增量；新会话检查规则、状态和原任务，不自动虚增 REQ/PROG；同一问题连续 3 次实质修复未解则停下重诊。</text>
+
+    <rect x="664" y="142" width="480" height="270" rx="22" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <rect x="688" y="166" width="128" height="30" rx="15" fill="#e2f7f2"/>
+    <text x="752" y="186" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">第二层 · 演进记录</text>
+    <text x="832" y="188" fill="#17212b" font-size="22" font-weight="700">回答「为什么变成这样」</text>
+    <text x="688" y="232" fill="#475569" font-size="17">• 需求变更（Requirements）与取舍依据（Decisions）</text>
+    <text x="688" y="268" fill="#475569" font-size="17">• 进度日志（Progress）与已确认缺陷（Bug）</text>
+    <text x="688" y="304" fill="#475569" font-size="17">• 版本变更（CHANGELOG）与发布记录（Release）</text>
+    <text x="688" y="340" fill="#475569" font-size="17">• 每次改动的真实命令验证证据（不拿旧绿灯顶替）</text>
+    <rect x="688" y="362" width="432" height="34" rx="10" fill="#f0fbf8"/>
+    <text x="704" y="384" fill="#0f766e" font-size="14" font-weight="600">粒度控制：L1 小改仅留轻量记录，L3 复用原仓库已有文档</text>
+  </g>
+
+  <path d="M536 276h116" stroke="#1d6fa3" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+  <text x="600" y="262" text-anchor="middle" fill="#1d6fa3" font-family="'Microsoft YaHei',sans-serif" font-size="14" font-weight="700">互相印证</text>
+</svg>

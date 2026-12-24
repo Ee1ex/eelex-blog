@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">ELX SkillPick 六步技能选型与核实流水线</title>
+  <desc id="desc">展示 SkillPick 从听懂需求、在线读取飞书收藏、实读源仓库 SKILL.md、find-skills 网络补漏、输出推荐清单到人工确认后按需安装的六步闭环。</desc>
+  <defs>
+    <filter id="s" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f2342" flood-opacity=".08"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#1d6fa3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="580" rx="28" fill="#f4f8fc"/>
+  <text x="56" y="64" fill="#17212b" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="31" font-weight="700">ELX SkillPick 六步选型流水线</text>
+  <text x="56" y="100" fill="#5e6d7e" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="18">找技能、装技能、用技能开发严格拆成三步：先实读核验并给出理由，你点头后再安装</text>
+
+  <g filter="url(#s)" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="56" y="138" width="336" height="170" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="80" y="174" fill="#1d6fa3" font-size="14" font-weight="700">01 听懂项目需求</text>
+    <text x="80" y="208" fill="#17212b" font-size="20" font-weight="700">把目标拆成具体能力</text>
+    <text x="80" y="242" fill="#5e6d7e" font-size="15">如视觉设计、滚动动画、后台与 README</text>
+    <text x="80" y="270" fill="#5e6d7e" font-size="15">沿用上下文，只追问影响选型的缺口</text>
+
+    <rect x="432" y="138" width="336" height="170" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="456" y="174" fill="#1d6fa3" font-size="14" font-weight="700">02 在线读取飞书收藏</text>
+    <text x="456" y="208" fill="#17212b" font-size="20" font-weight="700">只认最新文档，不靠旧记忆</text>
+    <text x="456" y="242" fill="#5e6d7e" font-size="15">检查官方飞书 CLI 登录与权限状态</text>
+    <text x="456" y="270" fill="#5e6d7e" font-size="15">读不到直接说明，不拿旧缓存冒充</text>
+
+    <rect x="808" y="138" width="336" height="170" rx="20" fill="#ffffff" stroke="#c8e6df" stroke-width="1.5"/>
+    <text x="832" y="174" fill="#0f766e" font-size="14" font-weight="700">03 实读来源文档核验</text>
+    <text x="832" y="208" fill="#17212b" font-size="20" font-weight="700">裸链接也要进去读 SKILL.md</text>
+    <text x="832" y="242" fill="#5e6d7e" font-size="15">核实真实名称、用途与外部工具依赖</text>
+    <text x="832" y="270" fill="#5e6d7e" font-size="15">普通文章或失效链接标「还没确认」</text>
+
+    <rect x="56" y="352" width="336" height="174" rx="20" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.5"/>
+    <text x="80" y="388" fill="#6d28d9" font-size="14" font-weight="700">04 网络补漏与去重</text>
+    <text x="80" y="422" fill="#17212b" font-size="20" font-weight="700">配合 find-skills 搜外部候补</text>
+    <text x="80" y="456" fill="#5e6d7e" font-size="15">只传通用能力词，不外发私人文档全文</text>
+    <text x="80" y="484" fill="#5e6d7e" font-size="15">两边命中同一 Skill 时自动合并去重</text>
+
+    <rect x="432" y="352" width="336" height="174" rx="20" fill="#ffffff" stroke="#f5deb3" stroke-width="1.5"/>
+    <text x="456" y="388" fill="#b45309" font-size="14" font-weight="700">05 输出可比较清单</text>
+    <text x="456" y="422" fill="#17212b" font-size="20" font-weight="700">说清谁搭谁、谁是同类备选</text>
+    <text x="456" y="456" fill="#5e6d7e" font-size="15">列明名称、用途、来源、理由与安装态</text>
+    <text x="456" y="484" fill="#5e6d7e" font-size="15">同类设计技能可先做独立小样对比</text>
+
+    <rect x="808" y="352" width="336" height="174" rx="20" fill="#17212b"/>
+    <text x="832" y="388" fill="#7dd3fc" font-size="14" font-weight="700">06 确认后按需安装</text>
+    <text x="832" y="422" fill="#ffffff" font-size="20" font-weight="700">装进当前项目，不覆盖本地改动</text>
+    <text x="832" y="456" fill="#cbd5e1" font-size="15">记录来源与版本，已有同版直接复用</text>
+    <text x="832" y="484" fill="#cbd5e1" font-size="15">私人绑定仅存 .skillpick，不入仓</text>
+  </g>
+
+  <path d="M392 223h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M768 223h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M976 308v24H224v8" fill="none" stroke="#1d6fa3" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <path d="M392 439h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M768 439h28" stroke="#1d6fa3" stroke-width="3" marker-end="url(#arr)"/>
+</svg>
