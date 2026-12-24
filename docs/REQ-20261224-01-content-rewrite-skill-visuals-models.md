@@ -45,7 +45,8 @@
 ## 验收结果与验证证据
 
 - `corepack pnpm check` 通过：Prettier 全通过、`tsc --noEmit` 0 error、ESLint 0 error、13 份 Vitest 共 44 项测试全绿、`next build` 静态导出 21 个页面至 `out/`。
-- 本地预览地址：`http://127.0.0.1:4173`（仅本地预览，未推送、未部署）。
+- 生产发布与线上回读：经用户验收本地预览并授权上线后，提交推送至 GitHub `main@9e74079`，自动触发 Netlify 站点 `eelex-journal-hub`（`daf874c1-cc8d-4548-9127-1d7d9b7d173e`）生产部署 `6b2cb9a9794c2967610e3bea`（`state: ready`，24 秒完成）。
+- 线上全量实测：`https://eelex-journal-hub.netlify.app/` 全部 6 个频道、6 个 `/skills/[slug]`、2 个 `/content/[slug]`、`/archive`、`/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 及全部新封面/图标资源均返回 HTTP `200`；两篇已删旧文返回 HTTP `404`；线上 `/models` 实测包含 `Antigravity + Gemini Neon High` 与 `Gemini Helium / Codex + gpt sol`。
 
 ## 遗留问题
 

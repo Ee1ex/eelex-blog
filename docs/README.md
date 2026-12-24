@@ -182,7 +182,7 @@ Phase 完成时，PROG 还必须追加 Phase 目标、DoD 逐项结果、验证�
 
 ## 变更记录
 
-- 2026-12-24：创建并实施 `REQ-20261224-01` 本地预览版：清理 2 篇旧学习笔记及对应图片，更新模型推荐与右侧主力工作流，将 6 款 Elx-Skill 卡片升级为定制 HTML+CSS 动态视觉展示，新增 6 篇 `content/skills/*.mdx` 长文并重写 2 篇实战指南，配套 13 张定制 SVG 流程图与 7 张仓库实机素材；`corepack pnpm check`（44 项测试 + 21 页静态导出）通过，仅本地预览，未推送或部署。
+- 2026-12-24：用户完成本地预览验收并授权沉淀规范与上线；创建 [`docs/ai-rules/article-and-cover-standard.md`](ai-rules/article-and-cover-standard.md) 并在 `AGENTS.md` 与 `docs/ai-rules/README.md` 建立索引；完成 `REQ-20261224-01` 并推送至 `main@9e74079`，触发 Netlify 生产部署 `6b2cb9a9794c2967610e3bea`（`ready`，24 秒）。线上全部公开路由与新浅色封面/官方图标均实测 HTTP 200，已删旧文确认返回 HTTP 404。
 - 2026-12-21：用户完成本地验收并授权上线；`REQ-20261221-01` 与两篇书屋学习笔记已快进合入并推送 `main@97f50a8`，触发 Netlify 生产部署 `6b281a837466e4b985832e5e`（`ready`）。线上 `sitemap.xml` 全部 17 个路由及 `/search`、`/robots.txt`、`/sitemap.xml`、`/rss.xml` 均实测 HTTP 200，正式关闭 `BUG-20260823-01` 并同步 `elx-level` 收尾状态。
 - 2026-12-21：完成 `REQ-20261221-01`（D1 六频道静态站点升级、淡蓝无缝动态 SVG 波浪背景、ELX 定制 SVG 徽标、SU-CRAFT 去敏专栏、Elx-Skill 二级小博客详情页、实战指南双视图切换、增强阅读器、关于我社交矩阵与小采访弹窗）并本地修复验证 `BUG-20260823-01`；初始化 ELX Level 1 并完成 `corepack pnpm check`、实机波浪逐帧验收与文档收尾，未推送或部署。
 - 2026-08-23：`REQ-20260823-01` 已发布到 GitHub `main@5c6c483`，Netlify 部署状态为 `ready`，真实生产域名仅保留两篇 ELX 内容；同时确认公开文档与 SEO 仍指向失效旧域名，登记 `BUG-20260823-01`，本次不扩大范围修复。
